@@ -11,15 +11,17 @@
 \DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}\DeclareMathOperator{\diam}{diam}
 \numberwithin{equation}{section}
 \emergencystretch=1.8em\providecommand{\texorpdfstring}[2]{#1}
-\title{\vspace{-14mm}Radiation of a scalar field from Kerr black holes\\ of any subextremal spin:\\ signs of the rates and an adiabatic theorem}
+\title{\vspace{-14mm}Radiation of a scalar field from Kerr black holes\\ of any subextremal spin: signs of the rates,\\ an adiabatic theorem, and the correction of the metric}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 31 December 2026}
+\date{Preprint, version 2.0, 31 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 A Kerr black hole radiates energy and angular momentum into a massless scalar field. The two mean rates are known from numerical work. Page found in 1976, for fields with spin, that the horizon area of a hole that rotates fast enough grows at first. For the scalar field Chambers, Hiscock and Taylor found in 1997 that $J/M^2$ tends to about $0.555$ if mass and angular momentum follow the rates, and in 1998 that the area of a nearly extremal hole grows at first. We prove statements of this kind. For every subextremal spin all states that are regular at null infinity on a first slice tend to Unruh's state, and the rates are absolutely convergent sums over modes. Near extremality the heat $F_E-\Omega F_J$ that leaves the hole is negative and bounded away from zero; so the horizon area grows and $|J|/M^2$ falls if $M$ and $J$ follow the rates. The solution of the equations in which $M$ and $J$ follow the rates has a limit of $J/M^2$ strictly between $0$ and $1$; that $J/M^2$ grows when it is small rests on an earlier computation in interval arithmetic. Interval arithmetic at two values of the spin shows that the function whose zeros are the possible limits has a zero between $0.55$ and $0.56$, and that $J/M^2$ stays between these two values if it starts there. That there is no other zero is not proved.
-Finally, on Kerr metrics whose parameters change slowly, with any spin $|J|/M^2\le\abar<1$, the stress tensor of the field follows the one of Unruh's state of the momentary metric, and the total fluxes in the semiclassical Einstein equation force exactly these rates. The correction of the metric near a fast rotating hole is not found here. So near the hole these metrics are \emph{not} approximate solutions of the equation; no exact solution and no stability is claimed. All statements are about mean values and about this one field.
+On Kerr metrics whose parameters change slowly, with any spin $|J|/M^2\le\abar<1$, the stress tensor of the field follows the one of Unruh's state of the momentary metric, and the total fluxes in the semiclassical Einstein equation force exactly these rates.
+
+New in version 2.0 is the correction of the metric. On every subextremal Kerr metric the linearised Einstein equation with a stationary, axisymmetric, conserved source that is smooth across the horizon and grows at most like a power of $r$ has a stationary, axisymmetric solution of the same kind if and only if the two total fluxes of the source, of energy and of angular momentum, vanish. So for every subextremal spin there are metrics that satisfy the semiclassical Einstein equation \emph{approximately} while the mass falls by a factor. At all radii, from inside the horizon to null infinity, the error is small compared with the size of the stress tensor, after a short initial time and for large $M$. Far away the metric follows a slowly moving cut of null infinity, because the emitted energy may depend on the direction. The correction is not unique, tidal fields and small changes of $M$ and $J$ are free, and it is not computed. No exact solution and no stability is claimed. All statements are about mean values and about this one field.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -52,6 +54,14 @@ F_E=\frac{e(\al)}{m^2},\qquad F_J=\frac{j(\al)}m .
 
 \smallskip\noindent\textbf{(4) Slowly changing Kerr metrics} (Theorems~\ref{A} and~\ref{approx}, Proposition~\ref{F}). \emph{Let $\abar<1$. On Kerr metrics whose parameters move over the time $\sim M^3$, with $|\al|\le\abar$, the stress tensor of the field follows the one of Unruh's state of the momentary metric. If the total fluxes of energy and angular momentum on both sides of (\ref{sce}) agree at one radius, then the parameters satisfy (\ref{rates}), up to an error that vanishes for late times.}
 
+\smallskip\noindent\textbf{(5) The correction of the metric} (Theorem~\ref{M}). \emph{Let $S$ be a stationary, axisymmetric, conserved tensor on a Kerr metric with $|\al|<1$, smooth also across the horizon, that grows at most like a power of $r$. The linearised Einstein equation $DG[h]=S$ has a stationary, axisymmetric solution $h$ with the same two properties if and only if the total fluxes of energy and of angular momentum of $S$ vanish. If $S$ falls faster than $r^{-3}$, there is a solution $h$ that tends to zero.}
+
+\smallskip\noindent\textbf{(6) Approximate solutions} (Theorems~\ref{N} and~\ref{O}). \emph{Let $\mu,J$ follow (\ref{rates}) from $\mu=M$ to $\mu=\vt M$, $|\al(0)|<1$. For every number $R_1$ and all $M\ge M_0(R_1)$ there is a metric, a slowly changing Kerr metric plus a correction of the relative size $M^{-2}$ that depends on $R_1$, for which the two sides of (\ref{sce}) differ, at all radii from inside the horizon to null infinity and at all times $\sigma\ge C(R_1)$, by at most}
+\begin{equation}\label{mainbound}
+\frac1{M^4}\Bigl(\frac Mr\Bigr)^2\Bigl\{C(R_1)\,(1+S(W))\,\sigma^{-1+\dl}+C_0\,\frac Mr\,[\,r\ge R_1M\,]\Bigr\}
+\end{equation}
+\emph{in every component. Here $\sigma$ is the time in units of $M$, $S(W)$ measures the state on the first slice, and $C_0$ does not depend on $R_1$. The right side of (\ref{sce}) has the size $M^{-4}(M/r)^2$.} For $r\ge 2R_0M$ with a large $R_0$ the Kerr metric is taken in the coordinates that belong to a slowly moving cut of null infinity (Section~\ref{sec:inf}).
+
 \medskip
 Statements (2) and (3) turn known numerical facts into theorems. That there is only one zero, and the number $0.555$ itself, are confirmed here by floating point arithmetic only (Section~\ref{sec:num}).
 
@@ -64,26 +74,30 @@ The dangerous point in (2) is that the number of modes near the threshold $\om=q
 
 For (4) one has to control waves for the very long time $M^3$ without losing derivatives. Light is trapped at many radii, and near the hole there is no positive conserved energy. The way out is due to Dafermos, Holzegel, Rodnianski and Taylor \cite{DHRT2}: divide a wave into finitely many packets according to the ratio $\om/q$. Each packet is either trapped near one known radius and not amplified, or it is amplified but separated by a barrier into an outer and an inner part. We follow their scheme (Section~\ref{sec:waves}).
 
+For (5) one reduces the equation, by a known method \cite{GHZ}, to one ordinary differential equation in $r$ for each $l\ge2$. For a stationary, axisymmetric field it is, after two differentiations, Legendre's equation, for every spin. Its solutions that are smooth at the horizon exist for every source, and nothing is prescribed far away. So the only conditions come from $l=0,1$, and they are the two fluxes. For (6) one inserts the difference between the stress tensor and the slow change of the Kerr metric as source. With the forced rates its two fluxes vanish. Far away a second effect appears. If more energy is emitted in one direction than in another, the shear at null infinity grows at a constant rate, and over the whole process it becomes large. But the metric stays isometric to a Kerr metric at each moment, and only the cut of null infinity moves.
+
 \subsection{What is not shown}\label{sec:not}
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item \emph{The metrics in (4) are not approximate solutions of (\ref{sce}) near the hole.} There all components of the error are only bounded by the size of the source, and nothing smaller is claimed. Only the two balance laws, for the total fluxes of energy and angular momentum, hold up to small errors. What is missing is the correction of the metric, that is a solution of the linearised Einstein equation that is smooth across the horizon (Section~\ref{sec:open}). For slow rotation it is in \cite{Rot}, to first order in $J$.
+\item \emph{The metrics in (6) are approximate solutions.} That an exact solution of (\ref{sce}) exists near them is not claimed, and nothing is said about stability. (\ref{mainbound}) bounds the error of the equation, not the distance to a solution.
+\item \emph{The correction $h$ is neither unique nor computed.} Near the hole the equation leaves free, at the same order, a change of $m$ and $J$, gauge terms and the tidal fields of distant masses; our $h$ is one choice, without tidal field and without additional mass and angular momentum far away. Without $h$, that is for the metrics of Theorem~\ref{approx}, all components of the error near the hole are only bounded by the size of the source.
+\item Whether the emitted energy depends on the direction for $\al\ne0$ is not proved. If it does not, the cut of null infinity need not move.
 \item Statement (3) is about the equations (\ref{rates}). For a hole they mean something only while $\mu$ is large compared with the Planck mass (Corollary~\ref{order}). The limit of $\al$ may depend on $\al(0)$: we prove that $2\al e-j$ has a zero, not that it has only one.
 \item Only mean values are treated. The mass and the angular momentum of a hole fluctuate; nothing is said about this.
 \item There is one scalar field. For photons, neutrinos and gravitons Page's numbers say that $J/m^2$ falls towards zero.
-\item $\al_2$ and all other constants are not computed. The constants in (4) grow without bound for $\abar\to1$.
+\item $\al_2$ and all other constants are not computed. The constants in (4) and (6) grow without bound for $\abar\to1$; (5) excludes $|\al|=1$.
 \item A condition on the state at infinity is needed: no steady radiation comes in from far away \cite[Section 10.1]{I}.
 \item The hole is there from the beginning; the collapse of a rotating star is not treated. ``Horizon area'' is the area of the Kerr metric with the momentary parameters. No exact solution, no stability, nothing about the end of the process, nothing about entropy.
 \end{itemize}
 
 \subsection{What is quoted}\label{sec:quoted}
-(a) \emph{Our own preprints}, none of them peer reviewed: \cite{I} for the parts of the proof that do not see the rotation; \cite{Rot} for the proof of the adiabatic theorem after the estimate for waves, and for the sign of $2\al e-j$ at small $\al$ (Theorem 19 there, with interval arithmetic); \cite{Kr} for one lemma at the horizon. We quote lemmas by number. \emph{Theorem~\ref{near} does not need} \cite{Rot}\emph{'s adiabatic theorem}: of Section~\ref{sec:state} it needs only the formulas (\ref{fluxes}), their convergence and continuity.
-(b) \emph{Dafermos, Rodnianski and Shlapentokh-Rothman} \cite{DRSR}: boundedness and integrated decay of waves on every fixed subextremal Kerr metric. (c) \emph{Shlapentokh-Rothman} \cite{SR}: there are no modes with real frequency that are regular at the horizon and purely outgoing at infinity. (d) As in \cite{I,Rot}: existence of Hadamard states, their description by wave front sets, locality and conservation of the stress tensor \cite{FNW,Ra,HW,Mo}.
+(a) \emph{Our own preprints}, none of them peer reviewed: \cite{I} for the parts of the proof that do not see the rotation; \cite{Rot} for the proof of the adiabatic theorem after the estimate for waves, and for the sign of $2\al e-j$ at small $\al$ (Theorem 19 there, with interval arithmetic); \cite{Kr} for one lemma at the horizon. We quote lemmas by number. \emph{Theorem~\ref{near} does not need} \cite{Rot}\emph{'s adiabatic theorem}: of Section~\ref{sec:state} it needs only the formulas (\ref{fluxes}), their convergence and continuity. Theorem~\ref{M} uses of \cite{Rot} only Lemma 8, that the two fluxes are necessary. Theorem~\ref{O} rests on Sections 4 to 6 of \cite{Rot} in the same way as Theorem~\ref{A}; the proof of Theorem~\ref{Aq} names what changes there, and is not self-contained.
+(b) \emph{Dafermos, Rodnianski and Shlapentokh-Rothman} \cite{DRSR}: boundedness and integrated decay of waves on every fixed subextremal Kerr metric. (c) \emph{Shlapentokh-Rothman} \cite{SR}: there are no modes with real frequency that are regular at the horizon and purely outgoing at infinity. (d) As in \cite{I,Rot}: existence of Hadamard states, their description by wave front sets, locality and conservation of the stress tensor \cite{FNW,Ra,HW,Mo}. (e) For the correction of the metric: Wald's operator identity \cite{Wa2} and the transport equations of the corrector in \cite[(22), (56)--(58)]{GHZ}; a program checks them at some points with our signs. (f) The equations of Bondi and Sachs near null infinity \cite{BMS,Sa,MW}.
 
 \subsection{Further literature}\label{sec:lit}
 \emph{Waves.} \cite{DHRT2} treats quasilinear waves with small data on a fixed Kerr metric; its predecessor \cite{DHRT} and the weights of \cite{DR} were used in \cite{Rot}. Boundedness on stationary perturbations of low regularity of Kerr metrics is due to Shlapentokh-Rothman and Tohaneanu \cite{SRT}. He and Klainerman \cite{HeKl} derive Morawetz and energy estimates for the full subextremal range by methods in physical space. Hintz \cite{Hi} and Szeftel \cite{Sz} treat the stability of subextremal Kerr metrics as solutions of the vacuum equations; there the parameters of the metric tend to values close to the initial ones. In none of these works do they change by a factor, which is what we need. Teixeira da Costa \cite{TdC} proved mode stability also at extremality; we do not use this.
 \emph{States.} Unruh's state on Kerr metrics was constructed, with the Hadamard property, by G\'erard, H\"afner and Wrochna \cite{GHW} for massless fermions and slow rotation, and by H\"afner and Klein for all subextremal parameters \cite{HK2,HK}, for bosonic fields in \cite{HK}. Ottewill and Winstanley \cite{OW} derived general properties of the stress tensor. Levi, Eilon, Ori and van de Meent \cite{LEOM} computed it for this field in Unruh's state at $a=0.7\,m$. In \cite{Kr} we proved a lower bound for the radiated energy in every state on a fixed Kerr metric; at low temperature the total heat remained open there, and its numerical value at $a=0.99\,m$, $-3.58\cdot10^{-5}m^{-2}$, was printed.
 
-(Of \cite{Ha,Ze,St,Un74,Page2,CHT,LEOM,OW,GHW,HK2,HK,DHRT,DR,SRT,HeKl,Hi,Sz,TdC,SR,GHZ,KS} we know the abstracts only, or what others write about them; \cite{FNW,Ra,HW,Mo} are quoted for well-known results. Of \cite{DRSR} we read Section 3, of \cite{DHRT2} the introduction and Section 3.4.1, of \cite{TCH} the text on the scalar field and Table I.) No statement about priority is made; Section~\ref{sec:search} says what was searched.
+(The literature on the correction of the metric is in Section~\ref{sec:corrthm}. Of \cite{Ha,Ze,St,Un74,Page2,CHT,LEOM,OW,GHW,HK2,HK,DHRT,DR,SRT,HeKl,Hi,Sz,TdC,SR,KS,HT,CHPT,BLCPW,HLY,Fe,KK,Wa1,Wa2,HoWa,PW,SPM,BMS,Sa,MW,GHP,Te,KeC,Chr,CHTZ,HPS,MOBPM} we know the abstracts only, or what others write about them; \cite{FNW,Ra,HW,Mo} are quoted for well-known results. Of \cite{DRSR} we read Section 3, of \cite{DHRT2} the introduction and Section 3.4.1, of \cite{TCH} the text on the scalar field and Table I, and parts of \cite{GHZ,LHY,LLY,AHW}.) No statement about priority is made; Section~\ref{sec:search} says what was searched.
 
 \section{Setting and theorems}\label{sec:set}
 \subsection{Kerr metrics and modes}\label{sec:kerr}
@@ -167,7 +181,7 @@ Consider slow metrics (\ref{slow}), $|\al|\le\abar<1$. If the total fluxes of en
 \begin{theorem}[the whole process, in the sense of the two balance laws]\label{approx}
 Let $|\al_{\rm in}|<1$, $0<\vt<1$, $0<\dl<\frac1{10}$, let $(\mu,J)$ solve (\ref{rates}) with $\mu(0)=M$ large, until $\mu=\vt M$, and let $g$ be the Kerr metric with the parameters $\mu(u),J(u)$, that is (\ref{slow}) with $b=(F_E,F_J)$, $h=0$. Then $|\al|\le\abar$ for a number $\abar=\abar(\al_{\rm in})<1$, and for every state with \textup{(S)} and $C\le\sigma\le\sigma_*$:
 
-(i) All components of the difference of the two sides of (\ref{sce}) in the frame are at most $C(1+S(W))M^{-4}(M/r)^2$. This is the size of the source; nothing smaller is claimed.
+(i) All components of the difference of the two sides of (\ref{sce}) in the frame are at most $C(1+S(W))M^{-4}(M/r)^2$. This is the size of the source; nothing smaller is claimed for $h=0$. (With the right $h$ the error is smaller: Theorems~\ref{N} and~\ref{O}.)
 
 (ii) The total fluxes of energy and angular momentum of the difference of the two sides, through every sphere at every such time, are at most $CM^{-2}(1+S(W))\sigma^{-1+\dl}$ and $CM^{-1}(1+S(W))\sigma^{-1/2+\dl}$, while those of $8\pi\ev{T_{ab}}_W$ alone are of the order $M^{-2}$ and, if $j(\al)\ne0$, $M^{-1}$.
 \end{theorem}
@@ -551,7 +565,7 @@ We go through \cite[Sections 4.4 to 6]{Rot}; the numbers are those of that paper
 \begin{proof}[Proof of Proposition~\ref{F}]
 \cite[Lemma 7]{Rot}, on the Einstein tensor of $K_{p(\uh)}$, and \cite[Lemma 8]{Rot}, on its total fluxes, hold for all $|\al|<1$ as they stand: the weights come from the Kerr--Schild form at $\rho\ge20$ with $a\le1$, the angular momentum from Komar's integral, the energy from the limit $\rho\to\infty$, and the linearised Einstein tensor of a stationary $h$ has no total fluxes on any Ricci flat stationary metric. So the total fluxes $(\Phi_\sigma,\Phi_\varphi)$ of $G[\gt]$ are $8\pi\eps(-b_m,b_J)+O(\eps^2)$ for every $h$. Those of $8\pi\eps\cT$ are $8\pi\eps(-F_E,F_J)+\eps\,O((1+S(W))\sigma^{-1+\dl})$ at bounded radii, by Theorem~\ref{A}. The two claims follow as in \cite{Rot}.
 \end{proof}
-This is the Fredholm alternative: the linearised Einstein equation with a stationary source has a stationary solution only if the source has no total flux with respect to either Killing field, and these two conditions fix the two rates.
+This is the Fredholm alternative: the linearised Einstein equation with a stationary source has a stationary solution only if the source has no total flux with respect to either Killing field, and these two conditions fix the two rates. The next section shows that the two conditions are also sufficient.
 \begin{proof}[Proof of Theorem~\ref{approx}]
 By Theorem~\ref{ode} $|\al|$ stays below $\abar:=\max\{|\al_{\rm in}|,\al_2\}$; for $\al_{\rm in}=0$ this is the case treated in \cite{I}. With $h=0$ and $b=(F_E,F_J)$, in units of $M$ and up to terms of order $\eps^2(1+\ln M)\rho^{-2}$,
 \[
@@ -560,20 +574,337 @@ G+\varkappa_iH^{(i)}-8\pi\ev T=\eps\bigl(b\cdot Z(p)-8\pi T_p\bigr)+\eps\rho^{-2
 where $\eps\,b\cdot Z$ is the Einstein tensor of $K_{p(\uh)}$ at first order in $\eps$, $O(\rho^{-2})$ in the frame. This is (i). By the choice of $b$ the first bracket has no total fluxes. For the second term use Theorem~\ref{A} and, for the angular momentum at large radii, \cite[Lemma 18]{Rot}, as in the proof of \cite[Theorem 3(iii)]{Rot}. The powers of $M$ are those of that proof. This is (ii).
 \end{proof}
 
+\section{The correction of the metric}\label{sec:corr}
+\subsection{Theorem, and credit}\label{sec:corrthm}
+Let $K_p$ be a Kerr metric with $|\al|<1$ and $DG_{K_p}$ the linearised Einstein tensor at $K_p$. In this section $r,\varTheta$ are the Boyer--Lindquist coordinates, $c=\cos\varTheta$, $s=\sin\varTheta$, $\Sigma=r^2+a^2c^2$. All tensors are symmetric, stationary and axisymmetric. $S=O(r^\kappa)$ means: for $r\to\infty$ all components in the frame are $O(r^\kappa)$, and the same holds, with the same $\kappa$, after any number of derivatives $r\partial_r$ and of rotations. Conserved means $\nabla^aS_{ab}=0$. The total fluxes $\Phi_\sigma$, $\Phi_\varphi$ of Section~\ref{sec:states} do not depend on the radius if $S$ is conserved.
+
+\begin{theorem}[the two total fluxes are the only obstruction]\label{M}
+Let $|\al|<1$, $r_-<r_{\rm in}<\Rp$, and let $S$ be a smooth conserved tensor on $\{r\ge r_{\rm in}\}$, $S=O(r^\kappa)$ for some $\kappa$. The following are equivalent.
+
+(i) $\Phi_\sigma[S]=\Phi_\varphi[S]=0$.
+
+(ii) There is a smooth $h$ on $\{r\ge r_{\rm in}\}$, that is, also across the horizon, with $DG_{K_p}[h]=S$, and $h=O(r^{\kappa'})$ for some $\kappa'$.
+
+(iii) For one $R>\Rp$ there is a smooth $h$ with $DG_{K_p}[h]=S$ on $\{r_{\rm in}\le r\le R\}$.
+
+If (i) holds, $h$ can be chosen linear in $S$, and smooth in $p$ if $S$ depends smoothly on $p$ in a compact set of subextremal parameters. Moreover:
+
+(a) If $S=0$ for large $r$, then $h$ can be chosen with $h=O(r^{-3})$.
+
+(b) If $S=O(r^{-q})$ with $3<q<5$, then (i) holds by itself, and $h$ can be chosen with $h=O(r^{2-q})$ for $q\ne4$ and $h=O(r^{-2}\ln r)$ for $q=4$.
+\end{theorem}
+
+\emph{What remains free.} $h$ is not unique. One may add the change of $K_p$ under a change of $m$ and $J$, gauge terms, and for each $l\ge2$ the tidal field of masses far away. So \emph{the equation near the hole does not determine the metric near the hole}: conditions at infinity do. In case (b), for $0<|a|<m$, a theorem of Andersson, H\"afner and Whiting \cite[Theorem 6.1]{AHW} on modes with frequency zero says that two solutions that are $O(r^{-s})$, $s>1$, differ by a change of $m$ and $J$ and a gauge term. We quote this and do not use it. In (b) the limit $q=3$ cannot be reached without logarithms: for $a=0$ a fluid at rest with density $\sim r^{-3}$ has a mass that grows like $\ln r$, and $h$ contains $r^{-1}\ln r$.
+
+\emph{Credit.} \emph{The method is known.} The equation for the perturbed Weyl scalar is due to Teukolsky \cite{Te}. That vacuum perturbations can be written with a Hertz potential is due to Cohen and Kegeles \cite{KeC}, Chrzanowski \cite{Chr}, and Wald \cite{Wa2}; we use Wald's operator identity \cite{Wa2}. Green, Hollands and Zimmerman \cite{GHZ} added a ``corrector'', a solution of transport equations along light rays, so that perturbations with a source can be treated. Hollands and Toomani \cite{HT} developed this further, and with Casals and Zimmerman \cite{CHTZ} they bring the result into a gauge that is adapted to null infinity; \cite{CHPT} uses the method for Green's functions, \cite{BLCPW} for moving particles. For a particle on a bound orbit Merlin, Ori, Barack, Pound and van de Meent \cite{MOBPM} determine the part of the perturbation that changes $m$ and $J$. Our Steps 2 to 4 follow \cite{GHZ}, with the ingoing instead of the outgoing rays. Lam, Li and Yunes \cite{LLY} integrate transport equations along ingoing rays for sources that are not compactly supported. For static sources with a sufficient decay, by conditions different from those in (b), they show that the particular solution satisfies all equations, and they remark that a source which falls only like $r^{-2}$ in the component that carries a mass flux makes the mass change with time. Li, Hu and Yunes \cite{LHY} give a formula with integrals for the stationary axisymmetric correction of a Kerr metric of any subextremal spin for a given conserved source; the remaining data are fixed by conditions at the horizon and at infinity. They evaluate it in closed form for six theories of gravity with higher curvature, whose sources are $O(r^{-5})$, and check the regularity at the horizon for each of them; a first case is in \cite{HLY}. Fernandes \cite{Fe} computed such corrections numerically at all spins; Hu, Pang and Saskowski \cite{HPS} give them, for a theory from heterotic supergravity, as an exact function of the spin. Kofro\v n and Kotla\v r\'\i k \cite{KK} treat stationary axisymmetric perturbations outside the sources. That regular perturbations without a source and without a perturbed Weyl scalar are changes of the parameters goes back to Wald \cite{Wa1}; for the relation of perturbations to the changes of $m$ and $J$, and for the energy that crosses the horizon, see Hollands and Wald \cite{HoWa}, and for Hertz potentials in this context Prabhu and Wald \cite{PW}.
+
+\emph{What we add}, and have not found in these papers in a limited search (Section~\ref{sec:search}), is the theorem itself: a proof, for \emph{all} sources of this kind, that the vanishing of the two total fluxes is necessary and sufficient. It includes sources that carry energy \emph{through the horizon}, in at some angles and out at others, and sources that do not decay; and smoothness across the horizon and in $p$ is a part of the statement. This is what the next sections need.
+
+\emph{Why it is true.} A stationary $h$ with bounded support produces no flux, and cutting $h$ off does not change the flux at a given radius \cite[Lemma 8]{Rot}; this gives two necessary conditions. A further condition would come from a solution of the adjoint problem with $l\ge2$. Near the horizon the radial equation for each $l\ge2$ has a one-parameter family of smooth solutions for every smooth source, and nothing is prescribed at infinity; so there is no further condition. On flat space there is a third one, the momentum along the axis. On a Kerr metric this translation is not a symmetry, and a fluid at rest in the gravitational field can take up the momentum (Step 1).
+
+\subsection{Proof of Theorem~\ref{M}}\label{sec:corrproof}
+(ii) $\Rightarrow$ (iii) is trivial, and (iii) $\Rightarrow$ (i) is \cite[Lemma 8]{Rot}: its proof cuts $h$ off outside a given radius and holds on every Kerr metric. Let (i) hold.
+
+\emph{Step 1: cutting $S$ off.} Let $R>2m$. Let $w:=K_p(T,T)=-1+2mr/\Sigma$. For $r_-<r\le\Rp$ $w\ge0$, and $\partial_rw=2m(a^2c^2-r^2)/\Sigma^2<0$ for $r>|a|$. So outside the horizon $(w,\varTheta)$ are coordinates, and for $-1<w_0<0$ the set $\{w=w_0\}$ is a sphere around the ergosphere. Take $-1<w_2<w_1<0$ with $\{r\le R\}\subset\{w>w_1\}$ and a smooth function $\chi=\chi(w)$, equal to $1$ for $w\ge w_1$ and to $0$ for $w\le w_2$. We look for $\widetilde S=\chi S+\dots$, conserved and zero for $w\le w_2$. Indices $i,j$ stand for $r,\varTheta$ and $A,B$ for $t,\varphi$; $K_p$ has no components $iA$.
+
+The two components $A$. $j^i_A:=S^i{}_A$ satisfies $\partial_i(\Sigma s\,j^i_A)=0$. Let $\psi_A(r,\varTheta):=\int_0^\varTheta\Sigma s\,S^r{}_A\,d\varTheta'$, so that $\Sigma s\,j^r_A=\partial_\varTheta\psi_A$ and $\Sigma s\,j^\varTheta_A=-\partial_r\psi_A$. $\psi_A$ vanishes at $\varTheta=0$, and at $\varTheta=\pi$ \emph{because the total fluxes are zero}. As $S^r{}_t$ is smooth and $S^r{}_\varphi$ is $s^2$ times a smooth function, $\psi_t=s^2\cdot$smooth and $\psi_\varphi=s^4\cdot$smooth. Let
+\[
+z_A:=\frac1{\Sigma s}\bigl(\psi_A\,\partial_\varTheta\chi\,\partial_r-\psi_A\,\partial_r\chi\,\partial_\varTheta\bigr),\qquad N^{ab}:=\sum_A\bigl(z_A^a\,\eta^{Ab}+\eta^{Aa}z_A^b\bigr),\qquad\eta^A:=K_p^{AB}\partial_B .
+\]
+$\chi j_A+z_A$ has the stream function $\chi\psi_A$ and is divergence free; since $N(\cdot,\partial_A)=z_A$, the components $A$ of $\nabla_a(\chi S+N)^a{}_b$ vanish. The components $i$ of the divergence of $N$ are zero, because $N^{ij}=0$ and $K_p$ has no components $iA$. $N$ is smooth at the axis: $\partial_\varTheta w=sc\cdot$smooth, $s\,\partial_\varTheta$ is a smooth vector field, so $z_t$ is smooth and $z_\varphi$ is $s^2$ times a smooth field, and $K_p^{tt}$, $K_p^{t\varphi}$, $s^2K_p^{\varphi\varphi}$ are smooth outside the horizon.
+
+The two components $i$. $f_j:=-S^i{}_j\,\partial_i\chi$ is a smooth one-form without components $t,\varphi$, supported in $w_2\le w\le w_1$. On each sphere $w=$ const let $P(w,\varTheta):=\int_0^\varTheta f_\varTheta\,d\varTheta'$. This is a smooth function with the same support, and with $\mu_1:=2(\partial_wP-f_w)$ one has $dP-\frac12\mu_1dw=f$. Now $\nabla_a(P\,K_p^{ab})=\nabla^bP$ and $\nabla_a(\mu_1T^aT^b)=\mu_1\nabla_TT^b=-\frac12\mu_1\nabla^bw$. So
+\begin{equation}\label{Scut}
+\widetilde S:=\chi S+N+P\,K_p^{-1}+\mu_1\,T\otimes T
+\end{equation}
+is smooth, conserved, equal to $S$ for $w\ge w_1$, and zero for $w\le w_2$. (The last two terms are a fluid at rest in the gravitational field. For $m=0$ $w$ is constant and this is not possible.)
+
+\emph{Step 2: the corrector.} Let $(v,r,\varTheta,\varphi_+)$ be ingoing Kerr coordinates and
+\[
+\mathsf l:=-\partial_r,\qquad\mathsf n:=\frac1\Sigma\Bigl[\RR\,\partial_v+\frac\Delta2\partial_r+a\,\partial_{\varphi_+}\Bigr],\qquad\mathsf m:=\frac1{\sqrt2\,(r-iac)}\Bigl[ias\,\partial_v+\partial_\varTheta+\frac is\,\partial_{\varphi_+}\Bigr].
+\]
+$\mathsf l,\mathsf n$ are the principal light-like directions. They are smooth for $r>0$, across the horizon and at the axis. $\mathsf l$ is geodesic and shear free. We use the formalism of Geroch, Held and Penrose \cite{GHP} as in \cite{GHZ}; $\mathsf D$ is the derivative along $\mathsf l$ (there called ``thorn''), $\eth$ the one along $\mathsf m$, $\varrho_{\rm s}$ and $\tau_{\rm s}$ are the spin coefficients $\rho$ and $\tau$. In our frame $\mathsf D=-\partial_r$, $\varrho_{\rm s}$ is $1/(r-iac)$ or its conjugate, depending on the orientation, and $\varrho_{\rm s}+\bar\varrho_{\rm s}=2r/\Sigma>0$. For
+\[
+x_{ab}=2\,\mathsf m_{(a}\bar{\mathsf m}_{b)}x_1-2\,\mathsf l_{(a}\bar{\mathsf m}_{b)}x_2-2\,\mathsf l_{(a}\mathsf m_{b)}\bar x_2+\mathsf l_a\mathsf l_b\,x_3
+\]
+with real $x_1,x_3$ the formulas (56) to (58) of \cite{GHZ} read, with our signs,
+\begin{equation}\label{transp}
+\begin{aligned}
+-DG[x]_{\mathsf{ll}}&=\{\mathsf D(\mathsf D-\varrho_{\rm s}-\bar\varrho_{\rm s})+2\varrho_{\rm s}\bar\varrho_{\rm s}\}\,x_1,\\
+-DG[x]_{\mathsf{lm}}&=\tfrac12\{\mathsf D(\mathsf D-2\varrho_{\rm s})+2\bar\varrho_{\rm s}(\varrho_{\rm s}-\bar\varrho_{\rm s})\}\,x_2+(\text{an operator applied to }x_1),\\
+-DG[x]_{\mathsf{ln}}&=\tfrac12\{\varrho_{\rm s}(\mathsf D-\varrho_{\rm s})+\bar\varrho_{\rm s}(\mathsf D-\bar\varrho_{\rm s})\}\,x_3+(\text{operators applied to }x_1,x_2).
+\end{aligned}
+\end{equation}
+These are ordinary differential equations in $r$ at fixed angles, one after the other, with leading coefficients $1$, $\frac12$, $r/\Sigma$ up to sign and with smooth coefficients. \emph{Nothing happens at the horizon}, because $\mathsf l$ is transversal to it. Let $\widetilde S=0$ for $r\ge R_2$. Solve $DG[x]_{ab}\mathsf l^b=\widetilde S_{ab}\mathsf l^b$ with $x=0$ for $r\ge R_2$. $x$ is smooth, stationary and axisymmetric. (The equations are covariant under $\mathsf m\mapsto e^{i\chi'}\mathsf m$, so near the axis a regular frame may be used.)
+
+\emph{Step 3: what is left has one component.} $S':=\widetilde S-DG[x]$ is conserved, $S'_{ab}\mathsf l^b=0$, and $S'=0$ for $r\ge R_2$. So $0=\mathsf l_b\nabla_aS'^{ab}=-S'^{ab}\nabla_a\mathsf l_b=(\varrho_{\rm s}+\bar\varrho_{\rm s})S'(\mathsf m,\bar{\mathsf m})$, because $\mathsf l$ is geodesic and shear free; hence $S'(\mathsf m,\bar{\mathsf m})=0$. For $\eta$ of weight $(-4,0)$ let
+\[
+\begin{aligned}
+(\mathbf T^\dagger\eta)_{ab}:={}&\tfrac12\mathsf l_a\mathsf l_b(\eth-\tau_{\rm s})^2\eta+\tfrac12\mathsf m_a\mathsf m_b(\mathsf D-\varrho_{\rm s})^2\eta\\
+&-\tfrac12\mathsf l_{(a}\mathsf m_{b)}\bigl\{(\eth+\bar\tau_{\rm s}'-\tau_{\rm s})(\mathsf D-\varrho_{\rm s})+(\mathsf D-\varrho_{\rm s}+\bar\varrho_{\rm s})(\eth-\tau_{\rm s})\bigr\}\eta .
+\end{aligned}
+\]
+It is conserved for every $\eta$: $\mathbf T$ is the operator that maps $h$ to the perturbed Weyl scalar $\psi_0$, it annihilates gauge fields $h=\mathcal L_\xi K_p$, and this is the adjoint statement. Solve $\frac14(\mathsf D-\varrho_{\rm s})^2\eta=S'(\bar{\mathsf m},\bar{\mathsf m})$ with $\eta=0$ for $r\ge R_2$. Then $S'':=S'-\re\mathbf T^\dagger\eta$ is conserved and has only components $\alpha_1\mathsf l_a\mathsf l_b+2\re(\beta_1\mathsf l_{(a}\mathsf m_{b)})$. Its divergence, contracted with $\bar{\mathsf m}$, is $\mathsf l(\beta_1)+(\text{smooth})\beta_1=0$, since the shear vanishes. As $\beta_1=0$ for $r\ge R_2$, $\beta_1=0$ everywhere; then the contraction with $\mathsf n$ gives in the same way $\alpha_1=0$. So $S'=\re\mathbf T^\dagger\eta$.
+
+\emph{Step 4: the potential.} Wald's identity \cite{Wa2}, \cite[(22)]{GHZ} says, with our signs, $DG_{K_p}[\re\mathbf S^\dagger\Phi]=-\re\mathbf T^\dagger\mathbf O^\dagger\Phi$ for every smooth $\Phi$ of weight $(-4,0)$, where
+\[
+\begin{aligned}
+(\mathbf S^\dagger\Phi)_{ab}={}&-\mathsf l_a\mathsf l_b(\eth-\tau_{\rm s})(\eth+3\tau_{\rm s})\Phi-\mathsf m_a\mathsf m_b(\mathsf D-\varrho_{\rm s})(\mathsf D+3\varrho_{\rm s})\Phi\\
+&+\mathsf l_{(a}\mathsf m_{b)}\bigl\{(\mathsf D-\varrho_{\rm s}+\bar\varrho_{\rm s})(\eth+3\tau_{\rm s})+(\eth-\tau_{\rm s}+\bar\tau_{\rm s}')(\mathsf D+3\varrho_{\rm s})\bigr\}\Phi,\\
+\Sigma\,\mathbf O^\dagger\Phi={}&-\Bigl[\Delta\,\partial_r^2-2(r-m)\,\partial_r+\frac1s\partial_\varTheta s\,\partial_\varTheta-(4\cot^2\!\varTheta+2)\Bigr]\Phi
+\end{aligned}
+\]
+for functions of $(r,\varTheta)$ in the frame above. So we need $\Phi$ with $[\dots]\Phi=F:=\Sigma\eta$. $F$ is a smooth section of spin weight $-2$. In the spin-weighted harmonics ${}_{-2}Y_{l0}$, $l\ge2$, which are complete, the equation is
+\begin{equation}\label{Tl}
+\Delta\,\Phi_l''-2(r-m)\Phi_l'-(l-1)(l+2)\Phi_l=F_l .
+\end{equation}
+The equation with $a\ne0$ differs from that with $a=0$ only through $\Delta$: there is no frequency and no azimuthal number. Let primes denote $d/dr$ until the end of this section.
+
+\begin{lemma}\label{static}
+Let $l\ge2$, $F$ smooth on $[r_{\rm in},\infty)$, and let $F''=O(r^{\kappa_1})$ with $\kappa_1<l$. Let $W$ be the solution of Legendre's equation with a source,
+\begin{equation}\label{Leg}
+(\Delta W')'-l(l+1)W=F'',
+\end{equation}
+that is smooth at $\Rp$ and $o(r^l)$ at infinity, and put
+\[
+U:=\frac{\Delta W'-F'}{l(l+1)},\qquad\Phi:=\frac{\Delta U'-2(r-m)U-F}{(l-1)(l+2)} .
+\]
+Then $U'=W$, $\Phi'=U$, and $\Phi$ is a smooth solution of (\ref{Tl}) on $[r_{\rm in},\infty)$.
+\end{lemma}
+\begin{proof}
+$U'=((\Delta W')'-F'')/(l(l+1))=W$. Then $(l-1)(l+2)\Phi'=\Delta U''-2U-F'=\Delta W'-F'-2U=(l(l+1)-2)U$, so $\Phi'=U$, and the definition of $\Phi$ is (\ref{Tl}). With $y:=(r-m)/(m\gamma)$ and the Legendre functions $P_l$, $Q_l$
+\begin{equation}\label{Wint}
+W=-Q_l(y)\int_1^yP_l\,F''\,dy'-P_l(y)\int_y^\infty Q_l\,F''\,dy' .
+\end{equation}
+$W$ is bounded at $y=1$, and $W'=\Delta^{-1}\int_{\Rp}^r(l(l+1)W+F'')$. By this formula $W$ is smooth at $\Rp$, and it continues through $\Rp$ to $r_{\rm in}>r_-$, where the equation is regular again.
+\end{proof}
+\emph{Bounds.} $W_k:=W^{(k)}$ satisfies $L_kW_k=F^{(k+2)}$ with
+\[
+L_kW:=\Delta W''+2(k+1)(r-m)W'-\lambda_kW,\qquad\lambda_k:=l(l+1)-k(k+1),
+\]
+\begin{equation}\label{barr}
+L_k[y^s]=\bigl\{(s+k)(s+k+1)-l(l+1)\bigr\}\,y^s-s(s-1)\,y^{s-2} .
+\end{equation}
+\emph{If $F$ has bounded support:} $W_k\to0$ at infinity. For $l>k$ the maximum principle on $[\Rp,\infty)$ gives $\sup|W_k|\le\lambda_k^{-1}\sup|F^{(k+2)}|$. (At $\Rp$ the equation is $2(k+1)m\gamma W_k'=\lambda_kW_k+F^{(k+2)}$, so a positive maximum there also satisfies the bound.) For $r_{\rm in}\le r\le\Rp$ put $y=\cos\chi_1$; then $W_k$ satisfies
+\[
+\frac{d^2W_k}{d\chi_1^2}+(2k+1)\cot\chi_1\,\frac{dW_k}{d\chi_1}+\lambda_kW_k=-F^{(k+2)},
+\]
+and since $\cot\chi_1\ge-C$ there, the energy $\frac12(|dW_k/d\chi_1|^2+\lambda_kW_k^2)$ grows at most by a constant factor plus the source. So for $l>k$ all $W_k$ are bounded by $Cl^2$ times a norm of $F_l$. For each $k$ only finitely many $l\le k$ remain, and each $W_k$ is smooth. The $F_l$ and their derivatives fall faster than every power of $l$, because $F$ is a smooth section. So $\Phi:=\sum_l\Phi_l\,{}_{-2}Y_{l0}$ converges with all derivatives to a smooth section. For $r\ge R_2$ $W=\mathrm{const}\cdot Q_l(y)$ and $Q_l(y)\le(y_2/y)^{l+1}Q_l(y_2)$ for $y\ge y_2$; so $\Phi=O(r^{-1})$, and $\mathbf S^\dagger\Phi=O(r^{-3})$, as $\eth$, $\mathsf D$, $\varrho_{\rm s}$, $\tau_{\rm s}$ each cost a factor $r^{-1}$.
+
+Take this $\Phi$, so that $\mathbf O^\dagger\Phi=-\eta$. Then $h_1:=x+\re\mathbf S^\dagger\Phi$ satisfies $DG[h_1]=DG[x]+\re\mathbf T^\dagger\eta=\widetilde S$ on $\{r\ge r_{\rm in}\}$ and is $O(r^{-3})$. This proves (iii) for every $R$, and (a), where $\widetilde S=S$ may be taken.
+
+\emph{Step 5: sources without bounded support.} $S_2:=S-\widetilde S$ is conserved, $O(r^\kappa)$, and $0$ for $r\le R$. Solve the equations for $x$ and $\eta$ now \emph{from inside outwards}, with $x=\eta=0$ for $r\le R$. At infinity they have regular singular points, so $x$ and $\eta$ are bounded by a power of $r$, with all derivatives; and $\alpha_1=\beta_1=0$ as before, because they vanish for $r\le R$. $F=\Sigma\eta$ is $0$ for $r\le R$ and $F''=O(r^{\kappa_1})$ with some $\kappa_1\ge2$; the coefficients satisfy this with constants that fall faster than every power of $l$. For the finitely many $l\le\kappa_1+1$ let $\Phi_l$ be the solution of (\ref{Tl}) that is $0$ for $r\le R$. For $l>\kappa_1+1$ take Lemma~\ref{static}. For $l>\kappa_1+k+1$ (\ref{barr}) with $s=\kappa_1$ is at most $-c\,l^2y^s$, so $y^{\kappa_1}$ is a barrier and $|W_k|\le Cl^{-2}\sup|y^{-\kappa_1}F_l^{(k+2)}|\,y^{\kappa_1}$ on $[\Rp,\infty)$ (compare first with the exponent $\kappa_1+\frac12$). The sum over $l$ converges as before, and $h_2:=x+\re\mathbf S^\dagger\Phi$ satisfies $DG[h_2]=S_2$. $h:=h_1+h_2$ proves (ii). (The solution that is $0$ for $r\le R$ may not be taken for all $l$: it grows like $(r/R)^l$.)
+
+\emph{(b)} The fluxes are $O(r^{2-q})$ and $O(r^{3-q})$ and independent of $r$, hence $0$. No cut-off is needed: solve all transport equations with solutions that decay at infinity. The homogeneous equations have there the exponents $0,-1$ for $x_1$; $1,-2$ for $x_2$; $-1$ for $x_3$; $0,-1$ for $\eta$. So for $3<q<5$ there are solutions $x=O(r^{2-q})$ and $\eta=O(r^{2-q})$, with a factor $\ln r$ if $q=4$. As in Step 3 $S''=\alpha_1\mathsf{ll}+\dots$ with homogeneous transport equations, whose solutions behave like $\beta_1\sim r^{-3}$ and then $\alpha_1\sim r^{-2}$; $S''=O(r^{-q})$ with $q>3$ excludes both. $F''=O(r^{2-q})$. In Lemma~\ref{static} (\ref{barr}) with $s=2-q-k$ is at most $\{(q-2)(q-3)-l(l+1)\}y^s$, and $(q-2)(q-3)<6$. So $y^s$ is a barrier for all $l\ge2$, $l>k$, and $W=O(r^{2-q})$, $\Phi=O(r^{4-q})$, $\mathbf S^\dagger\Phi=O(r^{2-q})$. (For $q=4$ insert $\ln r$; the exponents used in the comparison may be taken a little larger.)
+
+\emph{Linearity and smoothness in $p$.} All choices ($w_1$, $w_2$, $R_2$, $\kappa_1$) can be made uniformly for $p$ in a compact set, and with $y$ as variable (\ref{Leg}) does not contain $p$ at all. \qed
+
+\smallskip
+\emph{Checks by computer.} The program \texttt{check\_metric.py} verifies (\ref{transp}), the conservation of $\mathbf T^\dagger\eta$, the coordinate form of $\mathbf O^\dagger$ and Wald's identity at some points, for random Taylor coefficients, in floating point arithmetic. A second part uses neither frames nor potentials: it takes the ten components of $h$ as polynomials and minimises $DG[h]-S$ (Section~\ref{sec:num}).
+
+\subsection{A cut-off with uniform constants}\label{sec:cutoff}
+In Step 1 the density $\mu_1$ of the fluid is larger than $S$ by a factor of the order $R/m$. For the approximate solutions we need a cut-off without this loss.
+\begin{lemma}\label{cutoff}
+Let $S$ be as in Theorem~\ref{M}(i), invariant also under $\varTheta\mapsto\pi-\varTheta$, and let $S$ and its first derivatives with respect to the angles be at most $A_0(r)$ in the frame, at each large radius $r$. There are $R_*$, $C$, which depend only on the compact set of parameters, such that for every $R\ge R_*$ there is a smooth conserved $\widetilde S$, linear in $S$, equal to $S$ for $r\le R$, zero for $r\ge2R$, with $|\widetilde S|\le CA_0(r)$ in the frame, radius by radius.
+\end{lemma}
+\begin{proof}
+Let $\chi=\chi(r)$ fall from $1$ to $0$ in $[R,2R]$, and take $N$ as in Step 1. Only $z_A^\varTheta=-\psi_A\chi'/(\Sigma s)$ is left. Since $\psi_t=O(A_0r^2s^2)$ and $\psi_\varphi=O(A_0r^3s^4)$, $z_t^\varTheta=O(A_0r^{-1}s)$ and $z_\varphi^\varTheta=O(A_0s^3)$, so $N=O(A_0)$ in the frame. For $f_j=-S^r{}_j\chi'$, $j=r,\varTheta$, use stresses tangent to the spheres $r=$ const: a tensor $X$ with the only components $X^{\varTheta\varTheta}$, $X^{\varphi\varphi}$, and $X^{\varTheta\varTheta}g_{\varTheta\varTheta}=P+D$, $X^{\varphi\varphi}g_{\varphi\varphi}=P-D$, where $g=K_p$. With $A_1=\partial_r\ln g_{\varTheta\varTheta}$ and $A_2=\partial_r\ln g_{\varphi\varphi}$ the equations $\nabla_aX^a{}_j=f_j$ are, at each fixed $r$,
+\[
+(A_1+A_2)P+(A_1-A_2)D=-2f_r,\qquad s^{-2}\partial_\varTheta(s^2D)+\partial_\varTheta P+O(a^2r^{-2})\,sc\,(|P|+|D|)=f_\varTheta .
+\]
+For $a=0$: $P=-\frac12rf_r$ and $D=s^{-2}\int_0^\varTheta s^2(f_\varTheta-\partial_\varTheta P)\,d\varTheta'$. The integrand is \emph{odd} under the reflection $\varTheta\mapsto\pi-\varTheta$, so the integral vanishes at $\pi$ too, and $D$ is $s^2$ times a smooth function at \emph{both} poles. For $a\ne0$ $A_1-A_2=O(a^2s^2r^{-3})$, because $g_{\varTheta\varTheta}$ and $g_{\varphi\varphi}/s^2$ agree on the axis. The additional terms have the same parity, contain at most one derivative of $D$ with respect to $\varTheta$, which the integration removes, and none with respect to $r$. In the norm $\sup|D|/s$, in which the solution for $a=0$ is at most $CA_0$, they are $O(a^2/R^2)$, and for $R\ge R_*$ a Neumann series converges. $X$ is linear in $f$, supported in $[R,2R]$, and $|X|\le Cr(|f_r|+|\partial_\varTheta f_r|+r^{-1}|f_\varTheta|)\le CA_0(r)$. $\widetilde S:=\chi S+N+X$.
+\end{proof}
+(The excluded case is a source that carries momentum along the axis to infinity.)
+
+\section{Approximate solutions near the hole, every subextremal spin}\label{sec:nearhole}
+\begin{theorem}\label{N}
+Let $|\al_{\rm in}|<1$, $0<\vt<1$, $0<\dl<\frac1{10}$, let $\varkappa_1,\varkappa_2$ be bounded, and let $(\mu,J)$ solve (\ref{rates}) with $\mu(0)=M$ until $\mu=\vt M$. For every $R_1$ there are a smooth family $h(\rho,\om;p)$, zero for $\rho\ge R_3(R_1)$, and numbers $M_0$, $C(R_1)$, and a number $C_0$ that does \emph{not} depend on $R_1$, such that for $M\ge M_0$ the metric
+\[
+g=M^2\bigl(K_{p(\uh)}+\eps\,h(\rho,\om;p(\sigma))\bigr),\qquad\mu=Mm,\quad J_{\rm ord}=M^2J,
+\]
+satisfies for every state with \textup{(S)}, all $C(R_1)\le\sigma\le\sigma_*$, all $\rho\ge\rho_{\rm in}$ (inside the horizon too) and all components in the frame, with $r:=M\rho$,
+\begin{equation}\label{Nb}
+\bigl|G_{ab}+\varkappa_iH^{(i)}_{ab}-8\pi\ev{T_{ab}}_W\bigr|\le\frac1{M^4}\Bigl(\frac Mr\Bigr)^2\Bigl\{C(R_1)\,(1+S(W))\,\sigma^{-1+\dl}+C_0\,[\,r\ge R_1M\,]\Bigr\}.
+\end{equation}
+The part with $C_0$ has no total flux of energy and of angular momentum.
+\end{theorem}
+The stress tensor has the size $M^{-4}(M/r)^2$. So for $r<R_1M$ the equation holds up to a \emph{relative} error of the order $\sigma^{-1+\dl}$, for a time in which the mass falls from $M$ to $\vt M$. Beyond $R_1M$ the error has the size of the source; this is removed in Section~\ref{sec:inf}. In this class of metrics no other rates are possible (Proposition~\ref{F}). $\mu$ and $J_{\rm ord}$ are the mass and the angular momentum outside; $h$ carries none. As was said after Theorem~\ref{M}, $h$ is not unique.
+\begin{proof}
+Theorem~\ref{A} and Section~\ref{sec:adia} hold with ``$h=0$ for $\rho\ge R_3$'' in place of ``$h=0$ for $\rho\ge40$'': the number $40$ is used only as a radius from which on the metric is (\ref{K3}), and one takes $\rho_0\ge R_3$. The constants depend on $R_3$.
+
+Let $b=(F_E,F_J)$ and $S_p:=8\pi T_p-b\cdot Z(p)$, where $\eps\,b\cdot Z(p)$ is the Einstein tensor of $K_{p(\uh)}$ at first order \cite[Lemma 7]{Rot}. $S_p$ is stationary, axisymmetric, conserved, smooth for $\rho\ge\rho_{\rm in}$ and in $p$, by Theorem~\ref{K} and \cite[Lemma 7]{Rot}. Its total fluxes are zero by \cite[Lemma 8]{Rot} and the choice of $b$. It is invariant under $\varTheta\mapsto\pi-\varTheta$, because this is an isometry of $K_p$ and $W_p$ is unique. And $S_p$ and its derivatives with respect to the angles are $O(\rho^{-2})$ in the frame. For the angular derivatives of $T_p$, which are not mentioned in Theorem~\ref{K}, note: in $\rho\ge\rho_0$ the bounds (\ref{pt}) hold also after rotations, since $E^{(n)}$ contains them; the coefficients of $K_p$ in the frame are smooth functions of $(x,\om)$; and the fresh part in \cite[proof of Theorem 1]{Rot} is $x^2$ times a smooth function of $(x,\om)$.
+
+Lemma~\ref{cutoff} with $A_0=Cr^{-2}$ and $R\ge R_1$, and Theorem~\ref{M}(a), give $h_p=O_{R_1}(r^{-3})$, smooth in $p$, with $DG_{K_p}[h_p]=\widetilde S_p$. Let $h:=\chi_3h_p$ with a cut-off $\chi_3$ that falls from $1$ to $0$ in $[\frac12R_3,R_3]$. Then $E:=DG_{K_p}[h]-S_p$ is $0$ for $\rho\le R_1$, and for $\rho\ge R_1$ $|E|\le C\rho^{-2}+C(R_1)R_3^{-5}[\rho\sim R_3]\le C_0\rho^{-2}$, if $R_3$ is large. $E$ has no total fluxes \cite[Lemma 8]{Rot}. As in the proof of Theorem~\ref{approx} the difference of the two sides of (\ref{sce}) is, in units of $M$, $\eps E+\eps\rho^{-2}O((1+S(W))\sigma^{-1+\dl})$, and terms of order $\eps^2(1+\ln M)\rho^{-2}$ are absorbed because $\eps\le C\sigma^{-1}$.
+\end{proof}
+
+\emph{Slow rotation.} In \cite[Theorem 3]{Rot} the error contains $C_1\al^2(M/r)^2$ at all radii. It comes from a stationary, conserved tensor without total fluxes, symmetric under the reflection, and bounded by $C_1\al^2\rho^{-2}+C_0\rho^{-4}$ \cite[Proposition 10]{Rot}; its derivatives with respect to the angles have the same bound, as in the proof above. Lemma~\ref{cutoff} with $A_0=C(C_1\al^2r^{-2}+C_0r^{-4})$ and Theorem~\ref{M}(a) remove it for $r\le R_1M$ (this was left open in \cite[Section 9.1]{Rot}) and leave the bound $C_1\al^2(M/r)^2+C_0(M/r)^4$, with other constants, beyond.
+
+\section{Out to null infinity}\label{sec:inf}
+For $\rho\ge R_1$ the error in Theorem~\ref{N} is as large as the source. In this section it is reduced by a factor $1/\rho$, up to null infinity. The metric has to be changed for this in a way that is not small.
+
+\subsection{Why a stationary correction is not enough}\label{sec:whyshift}
+\begin{lemma}[the direction of the emitted energy]\label{far}
+For $|\al|\le\abar$ there is a function $E_p(\varTheta)$, smooth in $\varTheta$ and $p$ and even under $\varTheta\mapsto\pi-\varTheta$, with $T_p(n,n)=E_p(\varTheta)\rho^{-2}+O(\rho^{-3})$ and $\oint E_p\,d\om=F_E$. All other components of $T_p$ in the frame are $O(\rho^{-3})$. The same holds after derivatives with respect to $p$ and the angles.
+\end{lemma}
+\begin{proof}
+By \cite[Section 5]{Rot}, which holds for $|\al|\le\abar$ by Section~\ref{sec:exist}, $W_p$ is the sum of a fresh function and of smooth bisolutions $\Delta_{(i)}$, $i=0,1,2,\dots$, the $i$-th of age $i$ or more. Let $L:=\partial_\rho|_u=-x^2\partial_x$. In each argument of $\Delta_{(i)}$, with $\psi=\rho\phi$, by (\ref{pt}) and \cite[Lemma 17]{Rot}, and also after rotations,
+\begin{equation}\label{ages}
+|L\psi|,\ |n\psi|,\ x^{1/2}|\psi|,\ x^{1/2}|\sn\psi|\le Ci^{-1+\dl},\qquad|\psi|,\ |\sn\psi|\le Ci^{-1/2+2\dl},\qquad|L\psi|\le Cx^2\,i^{1/2+2\dl} .
+\end{equation}
+The last bound: by the wave equation \cite[(4.1)]{Rot} $(2\partial_u+x^2\partial_x)\psi_x=-2x\psi_x-\lap\psi+\dots$, where the dots are bounded by $Ci^{-1+\dl}$, or are $O(x^5)\partial_x\psi_x$ and only change the curves. Integrate along the curves $dx/du=\frac12x^2(1+O(x))$. Backwards in time $x$ decreases on them, so they come from the first slice, where $\psi_x$ is bounded. The classical tensor consists of products of
+\[
+L\phi=x\,L\psi-x^2\psi,\qquad n\phi=x\,n\psi+\tfrac12x^2(1-2mx)\psi,\qquad e_A\phi=x^2\sn_A\psi ,
+\]
+and its components are $(L\phi)^2$, $(n\phi)^2$, $L\phi\,e_A\phi$, $n\phi\,e_A\phi$, $\frac12x^4|\sn\psi|^2$ for $(L,n)$, and $x^4\sn_A\psi\sn_B\psi+\dl_{AB}(L\phi\,n\phi-\frac12x^4|\sn\psi|^2)$, up to terms with an additional factor $x$ from the rotation of the hole. Sum over $i$. $x^2|L\psi|^2$ is at most $x^2\min(i^{-2+2\dl},x^4i^{1+4\dl})$, with the sum $O(x^{10/3-C\dl})$; $x^2L\psi\,n\psi$ is at most $x^2\min(i^{-2+2\dl},x^2i^{-1/2+3\dl})$, with the sum $O(x^{10/3-C\dl})$; $x^3L\psi\,\psi$, $x^3n\psi\,\psi$, $x^3L\psi\sn\psi$, $x^3n\psi\sn\psi$ are at most $x^3i^{-3/2+3\dl}$; $x^4\psi^2$, $x^4\psi\sn\psi$, $x^4|\sn\psi|^2$ are at most $x^4\min(i^{-1+4\dl},x^{-1}i^{-2+2\dl})$, with the sum $O(x^{4-C\dl})$. So for the smooth part all components are $O(x^3)$ except $x^2(n\psi)^2$ in $(n,n)$. There $\partial_x(n\psi)=-\frac12\lap\psi+\dots$ gives $|n\psi(x)-n\psi(0)|\le Cx\,i^{-1/2+2\dl}$, and the error is again $x^3$ times a convergent sum. The fresh part is, by \cite[proof of Theorem 1]{Rot}, $x^2$ times a tensor that is smooth up to $x=0$ in the conformal picture, plus a multiple of $x\,\mathsf W(a,\hat\nabla x,b,\hat\nabla x)$, where $x\mathsf W$ is the Weyl tensor of $x^2K_p$, $\mathsf W$ is smooth and $\hat\nabla x=n+O(x^2)$. As $L=-x^2\partial_x$, and $e_A$ is $x$ times a unit vector of the sphere, the second part is $O(x^3)$ in the frame, and in the first only $(n,n)$ contributes at order $x^2$. Derivatives with respect to $p$ cost $i^{C\dl}$. For the last bound in (\ref{ages}) this is seen as follows: $\partial_p\psi$ solves the same equation with a source that contains $x\psi_{ux}$, $x\lap\psi$, $x^2\psi_x$, $x\psi$ and smaller terms. The same integration for $T\psi$, where $|\lap T\psi|\le Ci^{-1+\dl}$, gives $|LT\psi|\le C\min(i^{-1+\dl},x^2i^{C\dl})$, so $x|\psi_{ux}|\le C\min(x^{-1}i^{-1+\dl},x\,i^{C\dl})\le Ci^{-1/2+C\dl}$, and the source is as small as $\lap\psi$. $F_E=\oint E_p\,d\om$ is the flux for $\rho\to\infty$; $E_p$ is even by uniqueness of $W_p$.
+\end{proof}
+
+We do not know whether $E_p$ depends on $\varTheta$ for $\al\ne0$. If it does, no \emph{decaying} stationary $h$ can repair the metrics of Theorem~\ref{N} far away: for $h=O(\rho^{-1})$ with derivatives $DG[h]=O(\rho^{-3})$, while $S_p(n,n)=(8\pi E_p-2F_E)\rho^{-2}+O(\rho^{-3})$. The reason is the mass loss formula of Bondi and Sachs \cite{BMS,Sa}. If energy is emitted with different strength in different directions, then the mass aspect or the shear at null infinity changes at a constant rate. This is the memory effect of the emitted energy, spread over a long time. During the time $M^3$ the shear becomes of order $M$: this is not a small correction of the metric. But at each moment the metric is still \emph{isometric} to a Kerr metric. What changes is the cut of null infinity to which it belongs, by a slowly growing supertranslation $f$. (A slowly changing frame at null infinity also occurs in perturbation theory for small mass ratios, see Spiers, Pound and Moxon \cite{SPM}; we know their abstract only.)
+
+\subsection{Kerr metrics seen from a shifted cut}\label{sec:shift}
+Let $\mathcal F$ be a convex set of smooth axisymmetric functions $f(\varTheta)\le0$, even under $\varTheta\mapsto\pi-\varTheta$, bounded in every $C^k$-norm. Then $|\sn f|^2\le C|f|$. Let $q=(p,f)$, $p\in\cP$, $f\in\mathcal F$; $\dl_{AB}$ and indices of $\sn$ refer to the unit sphere, whose metric is $\mathring\gamma$, and $O(x^j)$ now means $x^j$ times a function that is smooth in $(x,\om)$ up to $x=0$ and smooth in $q$.
+
+\begin{lemma}\label{bondi}
+There are $R_0$ and a family of diffeomorphisms $\Theta_q$ of $\{\rho\ge\rho_{\rm in}\}$, smooth in $q$, with the following properties. $\Theta_q$ commutes with $T$, $\partial_\varphi$ and the reflection $\varTheta\mapsto\pi-\varTheta$, and it is the identity for $\rho\le R_0$. Let $K_q:=(\Theta_q^{-1})^*K_p$. For $K_q$ the slices $\sigma=$ const are spacelike, and $T$ is timelike for $\rho\ge R_0$. For $\rho\ge2R_0$, $x=1/\rho$, $u=\sigma+8/\rho$,
+\begin{equation}\label{B}
+\begin{gathered}
+x^2K_q=-x^2\mathsf Ve^{2\beta}du^2+2e^{2\beta}du\,dx+g_{AB}(d\om^A-x^2\mathsf W^Adu)(d\om^B-x^2\mathsf W^Bdu),\quad\det g=\det\mathring\gamma,\\
+g_{AB}=\mathring\gamma_{AB}+xC_{AB}+\tfrac{x^2}4|C|^2\mathring\gamma_{AB}+O(x^3),\qquad C_{AB}=-(2\sn_A\sn_B-\mathring\gamma_{AB}\lap)f,\\
+\mathsf V=1-2mx+O(x^2),\qquad\beta=O(x^2),\qquad\mathsf W^A=-\tfrac12\sn_BC^{AB}+O(x) .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\gh=x^2K_p$ is smooth across $x=0$ by (\ref{K3}). In the old coordinates let $\mathsf u$ be the solution of $\gh^{-1}(d\mathsf u,d\mathsf u)=0$ with $\mathsf u=u-f$ on $x=0$. As $\gh^{ux}=1$ there, the equation can be solved for $\partial_x\mathsf u$, and for $0\le x\le x_1$ there is a smooth solution, $x_1$ uniform for $f\in\mathcal F$; it is $\mathsf u=u-f-\frac12x|\sn f|^2+O(x^2)$. Let $\om'=\om+O(x)$ be constant along its generators and equal to $\om$ at $x=0$, and choose $x'=x(1+O(x))$ such that the determinant condition in (\ref{B}) holds. These are the coordinates of Bondi and Sachs \cite{BMS,Sa} for the cut $u=f$, and since $K_p$ is Ricci flat and stationary, the expansion is the well-known one: $\om=\om'-x\sn f+\dots$ and the condition on the determinant give $C_{AB}$ and the trace of the term $x^2$; a trace free term $x^2D_{AB}$ does not occur, since by the equation $R_{\rho A}=0$ its divergence would produce a term $x\ln x$ in $\mathsf W^A$, and a trace free tensor without divergence on the sphere is zero; at $x=0$ $\gh=2\,d\mathsf u\,dx'+d\om'^2$; and then $\beta$, $\mathsf W$ and the form of $\mathsf V$ up to the coefficient of $x$ follow from the equations without $\partial_u$. The mass aspect, that is $-\frac12$ times this coefficient, has the gradient $\frac14\sn^B(\sn_B\sn^DC_{AD}-\sn_A\sn^DC_{BD})$, by the equation for $R_{uA}$, since nothing depends on $u$. This is zero, because $\sn^DC_{AD}=-\sn_A(\lap+2)f$ is a gradient. So the mass aspect is constant, and by Komar's integral of $T$ it is $m$.
+
+Let $\chi$ rise from $0$ to $1$ in $[R_0,2R_0]$, and let $\Theta_q$ send the point $(u,\rho,\om)$ to the point with the coordinates $u+\chi(\rho)(\mathsf u-u)$, $\rho+\chi(\rho)(1/x'-\rho)$, and $\om+\chi(\rho)(\om'-\om)$, taken for $\varTheta$ and $\varphi$. The change of $\rho$ is $O(1)$ and that of the angles $O(1/\rho)$, so for large $R_0$ this is a diffeomorphism. The function $\sigma$ of the new coordinates is $\sigma'=u-\chi(f+\frac1{2\rho}|\sn f|^2)-\frac8\rho+O(\rho^{-2})$ in the old ones. $K_p^{u\rho}=-1$, $K_p^{\rho\rho}=1-2m/\rho$ up to $O(\rho^{-2})$, and $K_p^{uu}$, $K_p^{uA}$ are smaller than every term below. Hence
+\begin{equation}\label{slice}
+\begin{aligned}
+K_p^{-1}(d\sigma',d\sigma')={}&-16\rho^{-2}+2\chi'f+\chi'|\sn f|^2\rho^{-1}+(\chi^2-\chi)|\sn f|^2\rho^{-2}\\
+&+O(\rho^{-3})+O\bigl(\chi'|f|\,(R_0^{-1}+\chi'|f|)\bigr).
+\end{aligned}
+\end{equation}
+Here $\chi'\ge0$, $f\le0$, $\chi^2\le\chi$, $|\sn f|^2\le C|f|$ and $\chi'\le CR_0^{-1}$. So for large $R_0$ this is at most $-8\rho^{-2}$. (For $f>0$ it could be positive: the sign of $f$ matters.)
+\end{proof}
+A constant $f$ is a shift of $u$ and changes nothing for $\rho\ge2R_0$. The free constant in $f$ will be used to have $f\le0$.
+
+\emph{The wave equation} of (\ref{B}) for $\psi=\rho\phi$ is, for $\rho\ge2R_0$, exactly
+\begin{equation}\label{waveB}
+2\psi_{ux}+(x^2\mathsf V\psi_x)_x+\partial_x(x^2\mathsf W^A\partial_A\psi)+\sn_A(x^2\mathsf W^A\psi_x)+\sn_A(e^{2\beta}g^{AB}\partial_B\psi)+x(\partial_x\mathsf V+\sn_A\mathsf W^A)\psi=0 .
+\end{equation}
+It differs from the equation $2\psi_{ux}+((x^2-2mx^3)\psi_x)_x+\lap\psi-2mx\psi=0$, which commutes with all rotations, by terms of the form
+\begin{equation}\label{terms}
+x^4c\,\partial_x^2\psi,\quad x^2c\,\partial_x\psi,\quad x^2c\,\partial_x\sn\psi,\quad x\,c\,\sn\sn\psi,\quad x\,c\,\sn\psi,\quad x\,c\,\psi,
+\end{equation}
+with functions $c$ that are smooth in $(x,\om,q)$, but not small. In contrast to \cite[(4.1)]{Rot} some of them have only one power of $x$, and $x^2c\,\partial_x\psi$ occurs because $\sn_A\mathsf W^A=\frac12\lap(\lap+2)f+O(x)$ is not small. When $q$ moves, or when two values of $q$ are compared, the change of $m$ gives in addition $x^3\partial_x^2\psi$, which is treated as in \cite{Rot}: by the equation it is $-x(2\psi_{ux}+\lap\psi)+\dots$.
+
+\subsection{The Einstein tensor when the cut moves}\label{sec:Zq}
+Let $q(\cdot)=(p,f)(\cdot)$ solve
+\begin{equation}\label{qdot}
+p'=-\eps\,b(p),\qquad f'=\eps\,F_1(\,\cdot\,;p),\qquad f(0)=0,
+\end{equation}
+with a smooth family $F_1(\varTheta;p)\le0$, axisymmetric and even. For $\sigma\le\sigma_*$ $f$ stays in a set $\mathcal F$ as above.
+
+\begin{lemma}\label{Zq}
+$G[K_{q(\uh)}]=\eps Z_q+O(\eps^2\rho^{-2})$ in the frame. $Z_q$ is stationary, axisymmetric, invariant under the reflection, conserved on $K_q$, and equal to $b\cdot Z(p)$ for $\rho\le R_0$; so $\Phi_\sigma[Z_q]=-8\pi b_m$, $\Phi_\varphi[Z_q]=8\pi b_J$. For large $\rho$
+\begin{equation}\label{Zqn}
+Z_q(n,n)=\rho^{-2}\bigl(2b_m-\tfrac12\lap(\lap+2)F_1\bigr)+O(\rho^{-3}),\qquad Z_q(n,e_A)=O(\rho^{-3}),
+\end{equation}
+all other components are $O(\rho^{-4})$, and the Ricci scalar of $K_{q(\uh)}$ is $O(\eps\rho^{-4})$.
+\end{lemma}
+\begin{proof}
+$G$ vanishes for constant $q$; conservation is Bianchi's identity at order $\eps$; the fluxes do not depend on $\rho$ and are those of \cite[Lemma 8]{Rot} near the hole. Let $\rho\ge2R_0$ and let $R_{ab}$ be the Ricci tensor of $K_{q(u)}$ in the coordinates $(u,\rho,\om)$. For metrics of the form (\ref{B}) the equations $R_{\rho\rho}=0$, $R_{\rho A}=0$, $g^{AB}R_{AB}=0$ contain no derivative $\partial_u$ \cite{BMS,Sa,MW}. $K_q$ satisfies them for each fixed $q$, so $K_{q(u)}$ satisfies them exactly. In the trace free part of $R_{AB}$ $\partial_u$ occurs only in $e^{-2\beta}\rho\,\partial_\rho(\rho\,\partial_ug_{AB})$. This is zero for the term $C_{AB}/\rho$, and for $|C|^2\mathring\gamma_{AB}/4\rho^2$ its trace free part is smaller by $1/\rho$; so $R_{AB}=O(\eps\rho^{-2})$ in these coordinates and $O(\eps\rho^{-4})$ in the frame. The other three components follow from Bianchi's identity $\nabla^aR_{ab}=\frac12\partial_bR$, where $R=-2e^{-2\beta}R_{u\rho}$. The component $b=\rho$ is $R=\frac12\rho^3R^{AB}\partial_\rho g_{AB}$, with $R^{AB}=O(\eps\rho^{-6})$, so $R$ and $R_{u\rho}$ are $O(\eps\rho^{-5})$. The component $b=A$ gives $\partial_\rho(\rho^2R_{uA})=O(\eps\rho^{-2})$, hence $R_{uA}=O(\eps\rho^{-2})$, and in the frame $O(\eps\rho^{-3})$. The component $b=u$ gives $\partial_\rho(\rho^2R_{uu})=O(\eps\rho^{-2})$, so $\rho^2R_{uu}$ has a limit, and it is approached with the error $O(\eps\rho^{-1})$. The limit is the mass loss formula \cite{BMS,Sa}: $-2\partial_um+\frac12\sn^A\sn^B\partial_uC_{AB}-\frac14|\partial_uC|^2$. Here $\partial_um=-\eps b_m$ and $\sn^A\sn^BC_{AB}=-\lap(\lap+2)f$. This is (\ref{Zqn}), and the same estimates with one more derivative $\partial_u$ show that what is of second order is $O(\eps^2\rho^{-2})$.
+\end{proof}
+
+\subsection{Waves when the cut moves}\label{sec:waveq}
+We consider now the slow metrics
+\begin{equation}\label{slowq}
+g=M^2\gt,\qquad\gt=K_{q(\uh)}+\eps\,h(\rho,\om;q(\sigma)),\qquad h=0\ \text{ for }\rho\ge R_3 .
+\end{equation}
+
+\begin{theorem}[adiabatic theorem with a moving cut]\label{Aq}
+Let $b$, $F_1$, $h$ be smooth as above, $|\al|\le\abar<1$, and $T_q:=(\Theta_q^{-1})^*T_p$. For every state with \textup{(S)}, all $C\le\sigma\le\sigma_*$, all $\rho\ge\rho_{\rm in}$ and all components in the frame
+\[
+\rho^2\,\bigl|\,\cT_{ab}[\gt,\Wt]-T_{q(\uh)\,ab}\,\bigr|\le C\,(1+S(W))\,\sigma^{-1+\dl} .
+\]
+\end{theorem}
+\begin{proof}
+We go through the proof of Theorem~\ref{A} and name every change. \emph{For fixed $q$ there is nothing to prove}: $\Theta_q$ is an isometry from $K_p$ to $K_q$ that commutes with $T$ and $\partial_\varphi$. The Killing fields, the wave packets $P_j$, the identities and inequalities of Lemma~\ref{packetlemma}, the theorem of \cite{DRSR} and the state are transported. Only the slices are others. They are spacelike and end at null infinity too, and they differ from the transported ones by a bounded shift in time; so an estimate on one family follows from the one on the other by the energy inequality over a bounded time. Two things are new: $f$ moves, with the speed $O(\eps)$, and the terms (\ref{terms}) in the commutators with rotations are not small. Everything new happens in $\rho\ge R_0$. We take $R_0\ge\varrho_0+2$ with $\varrho_0$ of Lemma~\ref{packetlemma}, so that horizon, ergoregion, trapping and barriers lie in $\rho\le R_0$, where nothing changes.
+
+\emph{(a) The multiplier far away.} In Lemma~\ref{packetlemma} choose $F=1-c_Fr^{-\dl}$ instead of $1-c_F/r$ for $r\ge\varrho_0$. All that is used there is (\ref{faraway}) and its sign, and this remains true: now $F'\sim r^{-1-\dl}$, $-(FV)'\ge cr^{-3}$, and $|F(k^2)'|$ is absorbed as before. For $|\al|\le\al_0$, where Section~\ref{sec:waves} uses \cite[Lemma 12]{Rot}, make the same change in the function $F$ of \cite[Section 4.3]{Rot}; the bulk form for large $r$ given there stays positive. For $\rho\ge\varrho_0+1$ the multipliers do not depend on the packet and the bulk form is positive at each point, without any use of frequencies. In the coordinates $(u,x,\om)$ of (\ref{B}) this form is at least
+\begin{equation}\label{bulkq}
+c\int\bigl(x^{-1+\dl}\psi_u^2+x^{3+\dl}\psi_x^2+x|\sn\psi|^2\bigr)dx\,d\om .
+\end{equation}
+For the old coordinates this is (\ref{faraway}); the new derivatives differ from the old ones by $\partial_x\to(1+O(x))\partial_x+c\,\partial_u+c\sn$ and $\sn\to(1+O(x))\sn+c\,\partial_u+x^2c\,\partial_x$ with bounded $c$, and for $x\le1/R_0$ this does not disturb (\ref{bulkq}).
+
+\emph{(b) Derivatives with respect to $\eps\sigma$.} On (\ref{slowq}) take all currents and multipliers at the momentary value $q(\uh)$. The divergence is that for frozen $q$ plus terms with a factor $\eps$: the form $\eps\,\partial_qK_q$ and the derivative of the multiplier. By (\ref{waveB}) they are at most $C\eps$ times $x^3\psi_x^2+x^2|\psi_x||\sn\psi|+x|\sn\psi|^2+x|\psi|(|\sn\psi|+|\psi|)+x^{1+\dl}|\psi_x||\psi_u|$ (the first term comes from $m'$; the last one from $F(r)$, since $r-\rho=O(1)$ depends on $q$ and $F'=O(r^{-1-\dl})$), which is bounded by the density $\psi_u^2+x^2\psi_x^2+|\sn\psi|^2+\psi^2$ of the energy. This is the cost (\ref{cost}). The same is true for the commutators with $T$ and $P_j$: for $\phi_\beta=T\phi_{\beta'}$ or $\partial_\varphi\phi_{\beta'}$ they are $\eps$ times operators (\ref{terms}) applied to derivatives of $\psi_{\beta'}$ of the first order in $T,\partial_\varphi$, and each of the functions (\ref{terms}) is bounded in $L^2(dx\,d\om)$ by the energy with one derivative more. For $x^4\psi_{xx}$ this follows from the equation, $x^4\psi_{xx}=-x^2(2\psi_{ux}+\lap\psi)+\dots$, and $x\psi_{ux}$ is in the energy of $T\psi$; for the others it is evident.
+
+\emph{(c) Rotations}, only for $\rho\ge\rho_0$ with $\rho_0\ge\max(2R_0,R_3)$ large. (Between $R_0$ and $2R_0$ the interpolated metric is not close to one that is invariant under rotations; there derivatives with respect to $\varTheta$ come from the elliptic estimates in step (v) of Section~\ref{sec:slowwaves}.) Let $\psi_\beta=\ZZ^\beta\psi$, cut off at $\rho_0$. It satisfies the equation with a source that consists of terms (\ref{terms}) with $\psi_{\beta'}$, $|\beta'|=|\beta|-1$. Multiplied by $|\psi_{\beta,u}|+x^2|\psi_{\beta,x}|$ they are, with $|\beta''|\le|\beta|$ and all functions of the size allowed by (\ref{bulkq}):
+\[
+\begin{aligned}
+x\,c\,\sn\sn\psi_{\beta'}&:&x\,|\sn\psi_{\beta''}||\psi_{\beta,u}|&\le x^{1-\dl/2}\cdot x^{1/2}|\sn\psi_{\beta''}|\cdot x^{(-1+\dl)/2}|\psi_{\beta,u}|,\\
+x^2c\,\partial_x\sn\psi_{\beta'}&:&x^2|\psi_{\beta'',x}||\psi_{\beta,u}|&\le x^{1-\dl}\cdot x^{(3+\dl)/2}|\psi_{\beta'',x}|\cdot x^{(-1+\dl)/2}|\psi_{\beta,u}| ,
+\end{aligned}
+\]
+and the same with $x^2\psi_{\beta,x}$ in place of $\psi_{\beta,u}$, which has the same weight in (\ref{bulkq}). For $x^4\psi_{xx}$ use the equation; it becomes a term of the second kind with $T\psi_{\beta'}$ and $x^2\lap\psi_{\beta'}$. $x^2c\,\partial_x\psi_{\beta'}$ is of the second kind and $x\,c\,\sn\psi_{\beta'}$ of the first. (The multiplier also contains $x^2(|\sn\psi_\beta|+|\psi_\beta|)$; compared with (\ref{bulkq}) this is smaller by a power of $x$.) For $x\,c\,\psi_{\beta'}$ use Hardy's inequality $\int x^{1+\dl}\psi^2dx\le C\int x^{3+\dl}\psi_x^2dx$ plus a local term. So every term has a factor of at least $x_0^{1-\dl}$, $x_0=1/\rho_0$, and is absorbed if $\rho_0$ is large, depending on the number of derivatives. \emph{With $F=1-c/r$ the second line would have no small factor}; this is why (a) was changed.
+
+\emph{(d) Weights} $\rho^{p}$, $1\le p\le2-\dl$. Multiply by $x^{2-p}\psi_x$ as in \cite[Lemma 12, step (vi)]{Rot}. After at most one integration by parts the terms (\ref{terms}) give
+\[
+x^{5-p}\psi_x^2,\quad x^{4-p}\psi_x^2,\quad x^{2-p}|\sn\psi|^2,\quad x^{3-p}|\sn\psi||\psi_x|,\quad x^{2-p}\psi^2 .
+\]
+All but the last contain one power of $x$ more than the good terms $x^{3-p}\psi_x^2+x^{1-p}|\sn\psi|^2$. The last one comes from $x(\partial_x\mathsf V+\sn_A\mathsf W^A)\psi$. Here $\sn_A\mathsf W^A=\frac12\lap(\lap+2)f+O(x)$ has no sign and is not small against $\partial_x\mathsf V=-2m+\dots$; but $\int x^{2-p}\psi^2dx\le C\int x^{4-p}\psi_x^2dx$ plus a local term, by Hardy's inequality, because $p<3$. The boundary terms at $x=0$ vanish for $p<2$. The sources from rotations are treated in the same way: $x|\sn\psi_{\beta''}|x^{2-p}|\psi_x|$ and $x^2|\psi_{\beta'',x}|x^{2-p}|\psi_x|$ are smaller than the good terms by a factor $x$.
+
+With (a) to (d) Lemma~\ref{noloss} holds on (\ref{slowq}).
+
+\emph{(e) From integrated decay to pointwise bounds.} \cite[Lemma 14]{Rot} compares with fixed metrics $K_{q}$ on windows of length $\eps^{-1/8}$; the source is $C\eps^{7/8}$ times terms (\ref{terms}), bounded in $L^2(dx\,d\om)$ as in (b). In \cite[Lemma 15]{Rot} two metrics differ by $d$, and the source is $d$ times the terms (\ref{terms}); again its norm in $L^2(dx\,d\om)$ is at most $Cd$ times the square root of an energy without weight, and the rest of that proof does not change. The auxiliary metrics are here $K_{q(\uh)}+\tilde h$ with curves $q(\cdot)$ in $\cP\times\mathcal F$, which is convex in $f$. That slices are spacelike and that nothing enters at $x=0$ are statements at each point for the momentary $q$; they hold also where $q$ moves fast for a bounded time. \cite[Lemma 16]{Rot} uses only what precedes it. In \cite[Lemma 17]{Rot} the additional terms are, in the equation for $LL\psi$, $x^2$ times (\ref{terms}), whose squares are integrable with respect to $x^{-2}dx$; and in $\partial_x(n\psi)=-\frac12\lap\psi+\dots$ the terms $x\sn\sn\psi=O(x^{1/2})$ and $\partial_x\sn\psi\,x^2=-L\sn\psi$, $x^2\psi_x=-L\psi$, $x^2\psi_{ux}=-LT\psi$, which are bounded by the same energies. In the classical tensor $K_q(n,e_A)=O(x)$ and $K_q(n,n)=O(x^2)$ occur, multiplied by $(\nabla\phi)^2=O(x^2)$ times products of the quantities that are bounded there. So all components are $O(\rho^{-2})$ times these products, as before.
+
+\emph{(f) States.} $x^2\gt$ and the zero order term of the equation are smooth up to $x=0$, $x=0$ is light-like and nothing enters there; this is all that \cite[Lemmas 14, 15]{I} use. The limit of the time shifts of states with (S) on $K_q$ exists as in \cite[Section 5]{Rot}, and by uniqueness it is $(\Theta_q^{-1})^*W_p$, since on a later slice a state with (S) for one family of slices is one for the other. Its tensor is $T_q$.
+
+\emph{(g) The local terms.} In \cite[proof of Theorem 2, (1)]{Rot} the tensors for $\gt$ and for the metric $K_Q$ with the frozen value $Q$ of $q(\uh)$ at the given point are compared by the formulas (6.7), (6.8) of \cite{I} for the conformal change $\gt=x^{-2}\gh$. (For $\rho\le\max(2R_0,R_3)$ the tensor is, as there for $\rho\le40$, a Lipschitz function of the metric and of the smooth part.) The parts that are smooth up to $x=0$ differ by $C\eps$ and enter with the factor $x^2$. There remain $x^2\tau_{ab}$, $\tau_{ab}=\hat\nabla^c\hat\nabla^d(\hat C_{acbd}\ln x)+\frac12\hat R^{cd}\hat C_{acbd}\ln x$, where $\hat C$ is the Weyl tensor of $\gh$, and terms that contain the Ricci tensor of $\gt$ explicitly; the latter are products of Ricci tensor and curvature or second derivatives of the Ricci scalar, and $O(\eps x^4)$. \emph{First}, $\hat C=x\mathsf W$ with a tensor $\mathsf W$ that is smooth up to $x=0$ also while $f$ moves. For fixed $q$ this is so because $K_q$ is isometric to $K_p$. At $x=0$ $\hat C$ depends on the $2$-jet of $\gh$ in $x$, which by (\ref{B}) contains $u$ only through $C_{AB}$, and the only component of the curvature tensor there that contains $\partial_uC$ is $\hat R_{xAuB}$, with the term $-\frac12\partial_uC_{AB}$. This changes $\hat R_{AB}$ by $-\partial_uC_{AB}$, whose trace is zero, and in the Weyl tensor the two contributions cancel. \emph{Second}, the terms without $\ln x$ in $\tau_{ab}$ are then smooth plus a multiple of $x^{-1}\mathsf W(a,\hat\nabla x,b,\hat\nabla x)$, and $\hat\nabla x=n+O(x^2)$. So they are bounded if $a$ or $b$ is $n$, and multiplied with at least one further power of $x$ in all other components of the frame; the difference between $\gt$ and $K_Q$ is $O(\eps x^2)$ after multiplication with $x^2$. \emph{Third}, the coefficient of $\ln x$ is the Bach tensor of $\gh$, which is $x^{-2}$ times that of $\gt$. It is zero for $K_Q$, and for $\gt$ it is smooth up to $x=0$ and $O(\eps)$. In the components other than $(n,n)$ the frame supplies one more power of $x$. In $(n,n)$ the Bach tensor of $\gt$ is $O(\eps x^3)$: it is a sum of second derivatives of the Ricci tensor and products of Ricci tensor and curvature; by Lemma~\ref{Zq} only $R(n,n)=O(\eps x^2)$ is not $O(\eps x^3)$, and in each contraction of two derivatives applied to it one derivative is $L$ or $e_A$, which costs a power of $x$. So the logarithm is multiplied by $\eps x^3$ at least. (The same follows without the Ricci tensor: at $x=0$ $\hat C=0$ and, by (\ref{B}), $\hat\nabla\hat\nabla x=0$, and $\mathsf W(n,\hat\nabla x,n,\cdot)=O(x^2)$; so the Bach tensor of $\gh$ is $O(x)$ in $(n,n)$.) \emph{Fourth}, the Ricci scalar is $O(\eps x^4)$, and the terms that contain it are treated as in \cite{Rot}.
+
+With (a) to (g) the telescoping sum (1) to (5) in \cite[Section 6]{Rot} holds word for word, with $d=C\min(1,\eps i)$ for the difference of $q$ in place of that of $p$.
+\end{proof}
+
+\emph{Order of the constants.} First $\varrho_0$ (Section~\ref{sec:waves}, for the compact set $\cP$); then the bounds of $\mathcal F$, which depend on $\vt$, $\al_{\rm in}$ and $F_1$ only; then $R_0$; then $R_1$, $R_3$; then $\rho_0\ge\max(2R_0,R_3)$, depending also on the number of derivatives; then $M_0$.
+
+\subsection{Approximate solutions out to null infinity}\label{sec:thmO}
+\begin{theorem}\label{O}
+Let $\al_{\rm in}$, $\vt$, $\dl$, $\varkappa_i$, $(\mu,J)$ be as in Theorem~\ref{N}, and let $F_1(\varTheta;p)$ be the solution of
+\begin{equation}\label{F1}
+\lap(\lap+2)F_1=-16\pi\Bigl(E_p-\frac{F_E}{4\pi}\Bigr)
+\end{equation}
+that is axisymmetric, even, and has the mean value $-c_1$, with a constant $c_1$ so large that $F_1\le-1$ for all $p$ on the curve. Let $q=(p,f)$ be as in (\ref{qdot}) with $b=(F_E,F_J)$. For every $R_1$ there are a smooth family $h(\rho,\om;q)$, zero for $\rho\ge R_3(R_1)$, and numbers $M_0$, $C(R_1)$, and $C_0$ independent of $R_1$, such that for $M\ge M_0$ the metric $g=M^2(K_{q(\uh)}+\eps\,h(\rho,\om;q(\sigma)))$ satisfies for every state with \textup{(S)}, all $C(R_1)\le\sigma\le\sigma_*$, \emph{all} $\rho\ge\rho_{\rm in}$ up to null infinity and all components in the frame, with $r=M\rho$,
+\begin{equation}\label{Ob}
+\bigl|G_{ab}+\varkappa_iH^{(i)}_{ab}-8\pi\ev{T_{ab}}_W\bigr|\le\frac1{M^4}\Bigl(\frac Mr\Bigr)^2\Bigl\{C(R_1)\,(1+S(W))\,\sigma^{-1+\dl}+C_0\,\frac Mr\,[\,r\ge R_1M\,]\Bigr\}.
+\end{equation}
+$u_{\rm ord}=Mu$ is Bondi's time at null infinity for this metric, and $\mu(u)$, $J_{\rm ord}(u)$ are the Bondi mass and the limit of Komar's integral of $\partial_\varphi$ there; they satisfy (\ref{rates}).
+\end{theorem}
+\begin{proof}
+(\ref{F1}) is solvable: the right side has no part with $l=0$, by Lemma~\ref{far}, and none with $l=1$, since it is even and axisymmetric; these are the kernel of $\lap(\lap+2)$ on the sphere. The even solutions differ by constants. $F_1$ is smooth in $p$.
+
+Let $S_q:=8\pi T_q-Z_q$. It is smooth, stationary, axisymmetric, invariant under the reflection, conserved on $K_q$, and has no total fluxes. It is $O(\rho^{-3})$ in the frame, with derivatives with respect to the angles: $\Theta_q$ changes $du$ by $df+O(x)$ and the angles by $O(x)$, so by Lemma~\ref{far} $T_q(n,n)=E_p(\varTheta)\rho^{-2}+O(\rho^{-3})$, and the other components are $O(\rho^{-3})$; by (\ref{Zqn}) and (\ref{F1}) the terms $\rho^{-2}$ in $(n,n)$ cancel. Transport $S_q$ to $K_p$ with $\Theta_q$. The frames are then related by a matrix that is bounded together with its inverse, and the radii differ by $O(1)$, so the size $O(\rho^{-3})$ is kept. As in the proof of Theorem~\ref{N}, now with $A_0=Cr^{-3}$ in Lemma~\ref{cutoff}, there is an $h$, zero for $\rho\ge R_3$, such that $E:=DG_{K_q}[h]-S_q$ is $0$ for $\rho\le R_1$ and $|E|\le C_0\rho^{-3}$ for $\rho\ge R_1$, with $C_0$ independent of $R_1$, if $R_3^2\ge C(R_1)$. By Lemma~\ref{Zq} and Theorem~\ref{Aq} the difference of the two sides of (\ref{sce}) in units of $M$ is $\eps E+\eps\rho^{-2}O((1+S(W))\sigma^{-1+\dl})$, up to terms $O(\eps^2(1+\ln M)\rho^{-2})$ from the second order in $\eps$, from $H^{(i)}$ and from the change of the length in the renormalisation, as in the proof of Theorem~\ref{approx}. In (\ref{B}) the coefficient of $du\,dx$ is $1$ and the metric of the sphere is round at $x=0$, so $u$ is a Bondi time; the mass aspect is $m(u)$.
+\end{proof}
+
+\emph{What this says.} The error is smaller than the source $M^{-4}(M/r)^2$ \emph{at every radius}: by the factor $\sigma^{-1+\dl}$ for $r\le R_1M$, and by $C_0M/r\le C_0/R_1$ in addition beyond. At null infinity the leading order of the equation holds in each direction, up to $\sigma^{-1+\dl}$. If $R_1$ tends to infinity slowly enough with $M$, the relative error tends to zero uniformly in $r\ge M\rho_{\rm in}$ and $\sigma\ge M^{\dl}$, for states with $S(W)\le C$. For $J=0$ $E_p$ is constant and $f$ is a shift of time; for this case \cite{I} has a better error. If $E_p$ should be constant for other values of $\al$ as well, the shear vanishes there too. In general the shear at null infinity is $M\,C_{AB}$ with $C_{AB}=-(2\sn_A\sn_B-\mathring\gamma_{AB}\lap)f$. The size of $h$ and of $f$ is not computed.
+
+\emph{What it does not say.} The metric is an approximate solution; that an exact solution exists near it is not claimed, and the freedom described after Theorem~\ref{M} remains: tidal fields of distant masses, for example, are excluded by the choice of $h$ and not by a theorem. The error in (\ref{Ob}) is that of the equation, not that of the metric.
+
 \section{What is open}\label{sec:open}
-\noindent(1) \emph{The correction of the metric.} To make the error in Theorem~\ref{approx}(i) small near the hole one needs a stationary, axisymmetric $h$, smooth \emph{across the horizon}, with $DG_{K_p}[h]=8\pi T_p-b\cdot Z(p)$ for bounded $r$. The two flux conditions are necessary, and with the forced rates they hold. If such an $h$ exists for every parameter $p$ on the curve and depends smoothly on it, then Theorem~\ref{A}, which holds for every $h$, gives an error of relative size $\sigma^{-1+\dl}$ for $r\le20M$. We have not found a proof that it exists. Outside the horizon the source splits into a part that is even and a part that is odd under $(t,\varphi)\mapsto(-t,-\varphi)$; but each part alone is singular at the horizon, so that the two have to be solved together. For large $r$ there is an obstacle to a stationary correction, described in \cite[Section 9.2]{Rot}. Schemes for perturbations with a source are due to Green, Hollands and Zimmerman \cite{GHZ}.
+\noindent(1) \emph{The metric.} Whether $E_p(\varTheta)$ depends on $\varTheta$ for $\al\ne0$; a computation of $h$ and $f$; a proof that $h$ is determined, up to the free parameters, by decay at infinity also in the presence of the moving cut; the next orders in $1/\rho$ far away; what replaces Theorem~\ref{M} for $|\al|=1$, where the two horizons coincide. There $\Delta=(r-m)^2$, the solutions of (\ref{Tl}) without source are $(r-m)^{l+2}$ and $(r-m)^{1-l}$, and a source may produce a logarithm at the horizon. Theorem~\ref{M} does not depend on the kind of field that produces $S$; so it can be used for light, for example, as soon as the late-time state and the analogue of Theorem~\ref{A} are known.
 
 (2) Whether $2\al e-j$ has only one zero; a proof of its sign at small $\al$ and at $0.55$, $0.56$ without a computer; the size of $\al_2$.
 
 (3) Exact solutions, stability, the collapse of a rotating star, light and gravitational waves, uniformity up to extremality, the fluctuations of $\mu$ and $J$.
 \section{Numbers and programs}\label{sec:num}
-Three programs accompany the paper; all contain controls, that is wrong statements that must fail. Only the first one is part of a proof.
+Four programs accompany the paper; all contain controls, that is wrong statements that must fail. Only the first one is part of a proof.
 
 \texttt{kerr\_interval.py} proves Theorem~\ref{zero} in interval arithmetic, with the library Arb \cite{Jo} and its Python interface python-flint, in less than three minutes in one thread.
 
 \texttt{kerr\_flux.py} computes $e$ and $j$ in floating point arithmetic, without error bounds and with another method: the solution that is regular at the horizon is integrated outwards in ingoing coordinates and compared with an asymptotic series. Table~\ref{tabnum} compares it with Table~I of \cite{TCH}. $2\al e-j$ changes its sign once in the table, near $0.556$; Chambers, Hiscock and Taylor give $0.555$. At $\al=0.99$ $m^2(F_E-\Omega F_J)=-3.6\cdot10^{-5}$, and its superradiant part is larger by a factor of more than ten than its thermal part.
 
 \texttt{check\_alg.py} checks the identities used in the proofs at random rational points in exact arithmetic: (\ref{crit}), (\ref{ident}), (\ref{good}), (\ref{c3}), (\ref{G}), the formulas in step (4) of the proof of Lemma~\ref{frozen}, (\ref{comm}) for an example, the first law, the norm of $\partial_t+w\,\partial_\varphi$, and that $d\sigma$ is timelike on a grid in Section~\ref{sec:coord}.
+
+\texttt{check\_metric.py} belongs to Sections \ref{sec:corr} to \ref{sec:inf}. It works in floating point arithmetic without error bounds, at a few points and for a few spins; it illustrates the theorems and guards against wrong signs, and no proof depends on it. \emph{Part 1} checks the quoted operator identities at five points of Kerr metrics with $a/m=0.6$, $0.95$, $-0.8$ and $0$, up to rounding. \emph{Part 2} tests Theorem~\ref{M} in another way: all ten components of $h$ are polynomials of degree $n$ in $r$ and $\cos\varTheta$ times smooth tensors, and $DG[h]-S$ is minimised between a radius inside the horizon and $\Rp+2m$. The sources are stress tensors of scalar fields that are smooth at the horizon, and the Einstein tensors of Kerr metrics with slowly changing $m$ and $a$. If the total fluxes vanish, also when energy crosses the horizon, in at some angles and out at others, the relative residual for $n=6,9,12$ falls to $2\cdot10^{-6}$ or less; if one of them does not vanish, it stays above $5\cdot10^{-2}$ for all $n$ (Table~\ref{tabmet}). \emph{Part 3} does the same on the whole region up to infinity, for a fluid at rest and for the field of a small charge. For $S=O(r^{-4})$ and $O(r^{-5})$ there are solutions; for a density $\sim r^{-3}$ the residual does not become small, as expected because of the logarithm, and neither does it if $h=O(r^{-3})$ is demanded for a source of the order $r^{-4}$. \emph{Part 4} checks for metrics of the form (\ref{B}), with random functions, the wave equation (\ref{waveB}), which components of the Ricci tensor contain $\partial_u$, and that the Weyl tensor vanishes at null infinity while $f$ moves, and the coefficient in (\ref{Zqn}) for $a=0$.
+
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{c|cc|cc|c|c}
@@ -590,10 +921,28 @@ $0.99$&$22.75$&$22.83$&$61.29$&$61.60$&$-15.640$&$-3.58$
 \caption{Fluxes in units of $10^{-5}$ (floating point, no error bounds; $l\le2$ for $\al=0.1$, $l\le3$ up to $0.56$, then $l\le4,5,7$). The authors of \cite{TCH} give their accuracy as about one part in a hundred.}\label{tabnum}
 \end{table}
 
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l|ccc|ccc}
+&\multicolumn{3}{c|}{$a=0.3\,m$}&\multicolumn{3}{c}{$a=0.95\,m$}\\
+source&$n=6$&$9$&$12$&$n=6$&$9$&$12$\\\hline
+$T(\phi_0,\phi_1)$, total fluxes $0$&$9\cdot10^{-8}$&$8\cdot10^{-10}$&$2\cdot10^{-11}$&$5.5\cdot10^{-5}$&$3\cdot10^{-6}$&$2\cdot10^{-7}$\\
+$T(\phi_0,\phi_0)$, $Z_m$, $Z_a$ combined, fluxes $0$&$3\cdot10^{-7}$&$3\cdot10^{-9}$&$4\cdot10^{-11}$&$3\cdot10^{-4}$&$2\cdot10^{-5}$&$2\cdot10^{-6}$\\
+$T(\phi_0,\phi_0)$, energy flux&$0.16$&$0.16$&$0.16$&$0.053$&$0.053$&$0.053$\\
+$Z_m$, $Z_a$ combined, energy flux only&$0.99$&$0.99$&$0.99$&$0.67$&$0.67$&$0.67$\\
+$Z_m$, $Z_a$ combined, torque only&$0.76$&$0.76$&$0.76$&$0.38$&$0.38$&$0.38$
+\end{tabular}
+\caption{Relative residuals of $DG[h]=S$ (floating point, least squares). $\phi_0=v+G(r)$ and $\phi_1=P_1(y)\cos\varTheta$ are solutions of the wave equation, smooth at the horizon; $Z_m$, $Z_a$ belong to a slow change of $m$ and of $a$.}\label{tabmet}
+\end{table}
+
 \section{Search, status}\label{sec:search}
 \emph{Search.} On 31 December 2026 we looked through these lists of INSPIRE by title and read the abstracts of what was close: the $40$ papers that cite \cite{CHT}; the $21$ papers that cite \cite{Page2} and have in the title one of the words rigorous, proof, theorem, bound, mathematical, back-reaction, semiclassical, adiabatic, Unruh; $43$ titles since June 2025 with Kerr, rotating or spinning together with words for Hawking radiation, superradiance, evaporation, Unruh's state, Hadamard states or semiclassical gravity; $26$ titles with Kerr and evaporation; the papers that cite \cite{DHRT} ($29$) and \cite{DHRT2} ($11$); recent titles with Kerr and waves; and, by code search for the words Kerr and superradiance, the public repository OpenRSI-Foundation/physics-commons. The searches for our preprints \cite{I,Rot,Kr} are described there. Zenodo, HAL, hexagonmath.org, MathSciNet, zbMATH, the daily listings of arXiv, theses, and GitHub outside this repository were not searched. We found no proof that the heat is negative near extremality, no proof of the behaviour of $J/m^2$ for solutions of (\ref{rates}), and no error bound on Kerr metrics whose parameters change by a factor; but this search is limited.
 
+For version 2.0 we looked, on the same day, at the lists of INSPIRE of papers that cite \cite{GHZ}, of titles on metric reconstruction and on stationary perturbations of Kerr metrics, and of $52$ titles with the word Kerr since 15 December 2026, and by code search at the repository named above; and at the nine papers that INSPIRE lists as citing \cite{LHY}, \cite{HLY} or \cite{LLY}. The papers nearest to Theorem~\ref{M} are \cite{LHY,HLY,LLY}; what they do and what we add is said in Section~\ref{sec:corrthm}. We found no theorem of this kind and no approximate solution of (\ref{sce}) for fast rotation. The places named above as not searched were not searched for this part either.
+
 \emph{Status.} This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. It rests on \cite{I} and \cite{Rot}, which have the same status, in the way described in Section~\ref{sec:quoted}. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
+
+\subsection*{Changes since version 1.0 (31 December 2026)}
+New are Sections \ref{sec:corr} to \ref{sec:inf} with Theorems \ref{M}, \ref{N}, \ref{Aq}, \ref{O}, items (5) and (6) in Section~\ref{sec:res}, the program \texttt{check\_metric.py} with Table~\ref{tabmet}, and the references that belong to them. In version 1.0 the correction of the metric was named as an open problem; abstract, title and Sections \ref{sec:why}, \ref{sec:not}, \ref{sec:quoted} and \ref{sec:open} were changed accordingly, and references to the new theorems were added in Theorem~\ref{approx}(i) and in Section~\ref{sec:adia}. Apart from this Theorems \ref{K} to \ref{approx}, their proofs, Corollary~\ref{order}, the numbers of Sections 1 to 8 and Appendix~\ref{sec:zero} are unchanged; the lemmas of the appendix and Sections 9 to 11 of version 1.0 have new numbers.
 
 \appendix
 \section{The sign of \texorpdfstring{$2\al e-j$}{2 alpha e - j} at 0.55 and at 0.56}\label{sec:zero}
@@ -690,37 +1039,61 @@ This proves Theorem~\ref{zero}.\qed
 \emph{Controls.} The program also has to notice wrong statements. If one coefficient of the recurrence at the horizon is changed by the factor $1-10^{-6}$, the error bound rises from $5\cdot10^{-9}$ to $1.5\cdot10^{-3}$. A value of $\Gam_{11}$ that is too large by $0.01$ percent is excluded. The crude bound (\ref{crude}) lies above the enclosure in six cases, by factors between $6$ and $35$. The parts of $e$ and $j$ from the windows agree within $0.2$ percent with the floating point program, which stops at $l=3$ for these spins.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{AHW} L.~Andersson, D.~H\"afner, B.~F.~Whiting, Mode analysis for the linearized Einstein equations on the Kerr metric: the large $\mathfrak a$ case, arXiv:2207.12952.
+\bibitem{BMS} H.~Bondi, M.~G.~J.~van der Burg, A.~W.~K.~Metzner, Gravitational waves in general relativity. VII. Waves from axi-symmetric isolated systems, Proc.\ Roy.\ Soc.\ London A 269 (1962) 21.
+\bibitem{BLCPW} P.~Bourg, B.~Leather, M.~Casals, A.~Pound, B.~Wardell, Implementation of a Green-Hollands-Zimmerman-Teukolsky puncture scheme for gravitational self-force calculations, arXiv:2403.12634.
 \bibitem{Kr} A.~Canli, Every state that is regular at the horizon of a fixed Kerr black hole radiates at least at Unruh's rate if little falls in, preprint, version 1.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-kerr-radiation-lower-bound}.
 \bibitem{I} A.~Canli, Slow evaporation of a black hole after a prescribed spherical collapse: approximate solutions of the semiclassical Einstein equation up to null infinity, preprint, version 2.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-slow-evaporation-flat/tree/v2.0}. Numbers of sections, lemmas and formulas refer to version 2.0; they are different in version 3.0 of 31 December 2026.
 \bibitem{Rot} A.~Canli, Slow evaporation of a slowly rotating black hole: approximate solutions of the semiclassical Einstein equation along Kerr metrics with changing mass and angular momentum, preprint, version 1.0, 31 December 2026, \url{https://github.com/arhancanli/quantavane-slow-evaporation-rotating}. Numbers of sections, lemmas and formulas refer to this version.
+\bibitem{CHPT} M.~Casals, S.~Hollands, A.~Pound, V.~Toomani, Spin-2 Green's functions on Kerr in radiation gauge, arXiv:2402.15468.
+\bibitem{CHTZ} M.~Casals, S.~Hollands, V.~Toomani, P.~Zimmerman, Metric reconstruction in a Bondi-like gauge, arXiv:2611.06367.
 \bibitem{CHT} C.~M.~Chambers, W.~A.~Hiscock, B.~Taylor, Spinning down a black hole with scalar fields, Phys.\ Rev.\ Lett.\ 78 (1997) 3249, arXiv:gr-qc/9703018; The `ups' and `downs' of a spinning black hole, arXiv:gr-qc/9710013.
+\bibitem{Chr} P.~L.~Chrzanowski, Vector potential and metric perturbations of a rotating black hole, Phys.\ Rev.\ D 11 (1975) 2042.
 \bibitem{DHRT} M.~Dafermos, G.~Holzegel, I.~Rodnianski, M.~Taylor, Quasilinear wave equations on asymptotically flat spacetimes with applications to Kerr black holes, Anal.\ PDE 19 (2026) 909, arXiv:2212.14093.
 \bibitem{DHRT2} M.~Dafermos, G.~Holzegel, I.~Rodnianski, M.~Taylor, Quasilinear wave equations on Kerr black holes in the full subextremal range $|a|<M$, arXiv:2410.03639.
 \bibitem{DR} M.~Dafermos, I.~Rodnianski, A new physical-space approach to decay for the wave equation with applications to black hole spacetimes, arXiv:0910.4957.
 \bibitem{DRSR} M.~Dafermos, I.~Rodnianski, Y.~Shlapentokh-Rothman, Decay for solutions of the wave equation on Kerr exterior spacetimes III: The full subextremal case $|a|<M$, Ann.\ of Math.\ 183 (2016) 787, arXiv:1402.7034. Numbers of theorems and formulas refer to the arXiv version.
+\bibitem{Fe} P.~G.~S.~Fernandes, Leading effective field theory corrections to the Kerr metric at all spins, arXiv:2512.02338.
 \bibitem{FNW} S.~A.~Fulling, F.~J.~Narcowich, R.~M.~Wald, Singularity structure of the two-point function in quantum field theory in curved spacetime, II, Ann.\ Phys.\ 136 (1981) 243.
 \bibitem{GHW} C.~G\'erard, D.~H\"afner, M.~Wrochna, The Unruh state for massless fermions on Kerr spacetime and its Hadamard property, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ 56 (2023) 127, arXiv:2008.10995.
+\bibitem{GHP} R.~Geroch, A.~Held, R.~Penrose, A space-time calculus based on pairs of null directions, J.\ Math.\ Phys.\ 14 (1973) 874.
 \bibitem{GHZ} S.~R.~Green, S.~Hollands, P.~Zimmerman, Teukolsky formalism for nonlinear Kerr perturbations, Class.\ Quantum Grav.\ 37 (2020) 075001, arXiv:1908.09095.
 \bibitem{HK2} D.~H\"afner, C.~K.~M.~Klein, Hadamard property of the Unruh state for massless fermions on Kerr spacetime: the large $a$ case, Lett.\ Math.\ Phys.\ 114 (2024) 119, arXiv:2403.09261.
 \bibitem{HK} D.~H\"afner, C.~K.~M.~Klein, The Unruh state for bosonic Teukolsky fields on subextreme Kerr spacetimes, arXiv:2602.09796.
 \bibitem{Ha} S.~W.~Hawking, Particle creation by black holes, Commun.\ Math.\ Phys.\ 43 (1975) 199.
 \bibitem{HeKl} L.~He, S.~Klainerman, A physical space derivation of Morawetz-energy estimates in Kerr spacetimes for the full subextremal case, arXiv:2612.36763; Generalized Whiting transform and flux estimates for wave equations in subextremal Kerr, arXiv:2609.06344.
 \bibitem{Hi} P.~Hintz, Nonlinear stability of subextremal Kerr black holes, arXiv:2606.28253.
+\bibitem{HoWa} S.~Hollands, R.~M.~Wald, Stability of black holes and black branes, Commun.\ Math.\ Phys.\ 321 (2013) 629, arXiv:1201.0463.
+\bibitem{HT} S.~Hollands, V.~Toomani, Metric reconstruction in Kerr spacetime, arXiv:2405.18604.
 \bibitem{HW} S.~Hollands, R.~M.~Wald, Local Wick polynomials and time ordered products of quantum fields in curved spacetime, Commun.\ Math.\ Phys.\ 223 (2001) 289, arXiv:gr-qc/0103074.
+\bibitem{HLY} J.~Hu, D.~Li, N.~Yunes, Analytic metric for rotating black holes in higher-derivative gravity, arXiv:2610.02004.
+\bibitem{HPS} P.-J.~Hu, Y.~Pang, R.~J.~Saskowski, Four-derivative Kerr and Kerr-Sen at arbitrary spin, arXiv:2612.06924.
 \bibitem{Jo} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281, arXiv:1611.02831; Numerical integration in arbitrary-precision ball arithmetic, arXiv:1802.07942.
+\bibitem{KeC} L.~S.~Kegeles, J.~M.~Cohen, Constructive procedure for perturbations of spacetimes, Phys.\ Rev.\ D 19 (1979) 1641.
 \bibitem{KS} R.~P.~Kerr, A.~Schild, Some algebraically degenerate solutions of Einstein's gravitational field equations, Proc.\ Symp.\ Appl.\ Math.\ 17 (1965) 199.
+\bibitem{KK} D.~Kofro\v n, P.~Kotla\v r\'\i k, Reconstruction of the Weyl-Lewis-Papapetrou metric for stationary and axially symmetric gravitational perturbations of a Kerr black hole, arXiv:2608.24096.
+\bibitem{LLY} K.~K.-H.~Lam, D.~Li, N.~Yunes, Einstein reconstruction scheme: metric reconstruction by direct inversion of the Einstein operator, arXiv:2611.15853.
 \bibitem{LEOM} A.~Levi, E.~Eilon, A.~Ori, M.~van de Meent, Renormalized stress-energy tensor of an evaporating spinning black hole, Phys.\ Rev.\ Lett.\ 118 (2017) 141102, arXiv:1610.04848.
+\bibitem{LHY} D.~Li, J.~Hu, N.~Yunes, One method to find them all: analytic black holes beyond Einstein, arXiv:2610.37515.
+\bibitem{MW} T.~M\"adler, J.~Winicour, Bondi-Sachs formalism, arXiv:1609.01731.
+\bibitem{MOBPM} C.~Merlin, A.~Ori, L.~Barack, A.~Pound, M.~van de Meent, Completion of metric reconstruction for a particle orbiting a Kerr black hole, arXiv:1609.01227.
 \bibitem{Mo} V.~Moretti, Comments on the stress-energy tensor operator in curved spacetime, Commun.\ Math.\ Phys.\ 232 (2003) 189, arXiv:gr-qc/0109048.
 \bibitem{OW} A.~C.~Ottewill, E.~Winstanley, The renormalized stress tensor in Kerr space-time: general results, Phys.\ Rev.\ D 62 (2000) 084018, arXiv:gr-qc/0004022.
 \bibitem{Page2} D.~N.~Page, Particle emission rates from a black hole. II. Massless particles from a rotating hole, Phys.\ Rev.\ D 14 (1976) 3260.
+\bibitem{PW} K.~Prabhu, R.~M.~Wald, Canonical energy and Hertz potentials for perturbations of Schwarzschild spacetime, arXiv:1807.09883.
 \bibitem{Ra} M.~J.~Radzikowski, Micro-local approach to the Hadamard condition in quantum field theory on curved space-time, Commun.\ Math.\ Phys.\ 179 (1996) 529.
+\bibitem{Sa} R.~K.~Sachs, Gravitational waves in general relativity. VIII. Waves in asymptotically flat space-time, Proc.\ Roy.\ Soc.\ London A 270 (1962) 103.
 \bibitem{SR} Y.~Shlapentokh-Rothman, Quantitative mode stability for the wave equation on the Kerr spacetime, Ann.\ Henri Poincar\'e 16 (2015) 289, arXiv:1302.6902.
 \bibitem{SRT} Y.~Shlapentokh-Rothman, M.~Tohaneanu, Boundedness for the wave equation on $C^1$ stationary axisymmetric perturbations of Kerr, arXiv:2511.08751.
+\bibitem{SPM} A.~Spiers, A.~Pound, J.~Moxon, The Bondi-Sachs gauge, BMS frames, and memory in black hole perturbation theory, arXiv:2606.24816.
 \bibitem{St} A.~A.~Starobinskii, Amplification of waves during reflection from a rotating ``black hole'', Sov.\ Phys.\ JETP 37 (1973) 28.
 \bibitem{Sz} J.~Szeftel, Kerr stability in the full subextremal range, arXiv:2609.40068.
 \bibitem{TCH} B.~E.~Taylor, C.~M.~Chambers, W.~A.~Hiscock, Evaporation of a Kerr black hole by emission of scalar and higher spin particles, Phys.\ Rev.\ D 58 (1998) 044012, arXiv:gr-qc/9801044.
 \bibitem{TdC} R.~Teixeira da Costa, Mode stability for the Teukolsky equation on extremal and subextremal Kerr spacetimes, Commun.\ Math.\ Phys.\ 378 (2020) 705, arXiv:1910.02854.
+\bibitem{Te} S.~A.~Teukolsky, Perturbations of a rotating black hole. 1. Fundamental equations for gravitational, electromagnetic, and neutrino field perturbations, Astrophys.\ J.\ 185 (1973) 635.
 \bibitem{Un74} W.~G.~Unruh, Second quantization in the Kerr metric, Phys.\ Rev.\ D 10 (1974) 3194.
+\bibitem{Wa1} R.~M.~Wald, On perturbations of a Kerr black hole, J.\ Math.\ Phys.\ 14 (1973) 1453.
+\bibitem{Wa2} R.~M.~Wald, Construction of solutions of gravitational, electromagnetic, or other perturbation equations from solutions of decoupled equations, Phys.\ Rev.\ Lett.\ 41 (1978) 203.
 \bibitem{Ze} Ya.~B.~Zel'dovich, Generation of waves by a rotating body, JETP Lett.\ 14 (1971) 180.
 \end{thebibliography}
 \end{document}

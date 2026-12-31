@@ -30,3 +30,6 @@ jobs:
       - name: Fluxes at several spins (floating point), comparison with the printed table, with controls
         run: |
           ./run_and_check.sh python3 kerr_flux.py
+      - name: Correction of the metric (floating point), operator identities, the two fluxes, null infinity, with controls
+        run: |
+          ./run_and_check.sh python3 check_metric.py
