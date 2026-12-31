@@ -1,0 +1,32 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.4 scipy==1.18.1 python-flint==0.9.0
+      - name: Sign of 2 alpha e - j at 11/20 and 14/25 in interval arithmetic (Appendix A), with controls
+        run: |
+          ./run_and_check.sh python3 kerr_interval.py
+      - name: Identities used in the proofs, exact rational arithmetic, with controls
+        run: |
+          ./run_and_check.sh python3 check_alg.py
+      - name: Fluxes at several spins (floating point), comparison with the printed table, with controls
+        run: |
+          ./run_and_check.sh python3 kerr_flux.py
